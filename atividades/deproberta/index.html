@@ -71,13 +71,16 @@ body.deck-locked{overflow:hidden}
 @media(max-width:760px){.deck-top,.deck-bottom{padding:11px 15px}.deck-viewport{padding:20px 21px}.deck-cards{grid-template-columns:1fr;gap:10px;margin-top:20px}.deck-card{padding:13px 17px}.deck-card strong{font-size:1.8rem}.deck-card span{margin-top:5px}.deck-slide h2{margin:14px 0}.deck-flow{gap:6px;margin:18px 0}.deck-flow span{padding:11px;min-width:110px}.deck-flow i{display:none}.deck-hint{display:none}.deck-btn{padding:8px 11px}.deck-brand{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .video-study{max-width:960px;margin-inline:auto}.video-study video{display:block;width:100%;aspect-ratio:16 / 9;background:#080f1d;border:1px solid var(--line);border-radius:16px}.video-study figcaption{margin-top:12px;color:var(--muted);font-size:.88rem}
+.baseline-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;margin-bottom:24px}
+.baseline-metrics h3{margin:0;font-size:1.02rem}
+@media(max-width:760px){.baseline-metrics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#problema">Pular para o estudo</a>
 <header><div class="container nav">
 <a class="logo" href="../../index.html" aria-label="Voltar ao Atlas de Evidências">ATLAS<span>.IA</span> <span style="color:#789eb0">/ LAB</span></a>
-<nav class="navlinks" aria-label="Navegação"><a href="#dados">Dados</a><a href="#metodo">Método</a><a href="#resultados">Resultados</a><a href="#proximos-passos">Próximos passos</a><a class="back" href="../atlas/">← Atlas</a> <a class="back" href="../../index.html">Portal acadêmico</a></nav>
+<nav class="navlinks" aria-label="Navegação"><a href="#dados">Dados</a><a href="#metodo">Método</a><a href="#resultados">Resultados do artigo</a><a href="#baseline">Baseline do Atlas</a><a class="back" href="../atlas/">← Atlas</a> <a class="back" href="../../index.html">Portal acadêmico</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="container">
@@ -91,6 +94,7 @@ body.deck-locked{overflow:hidden}
 <a class="btn primary" href="#video">▶ Assistir ao vídeo</a>
 <button class="btn" type="button" id="presentationOpen">▶ Modo apresentação</button>
 <a class="btn" href="#metodo">Explorar o experimento ↓</a>
+<a class="btn" href="#baseline">Ver baseline do Atlas</a>
 <a class="btn secondary" href="https://aclanthology.org/2022.ltedi-1.40.pdf" target="_blank" rel="noopener noreferrer">Abrir artigo original ↗</a>
 </div></div>
 <div class="signal" aria-hidden="true"><div class="orb one">Texto<br>Reddit</div><div class="orb two">RoBERTa<br>large</div><div class="orb three">DepRoBERTa<br>large</div><div class="signal-core"><strong>0,583</strong><span>MACRO-F1 TESTE</span></div></div>
@@ -174,8 +178,29 @@ body.deck-locked{overflow:hidden}
 </div>
 </div></div></section>
 
+<section class="section" id="baseline" aria-labelledby="baseline-title"><div class="container">
+<div class="section-head"><div><span class="number">06 / AVALIAÇÃO DO ATLAS</span><h2 id="baseline-title">Baseline textual no DepSign</h2></div><p>Um classificador de palavras em inglês avaliado com o macro-F1 das três classes da tarefa.</p></div>
+<div class="panel results-box">
+  <div class="metrics-layout baseline-metrics">
+    <div class="bars">
+      <h3>Desenvolvimento · 1.000 textos</h3>
+      <div class="chartrow"><span>Classe majoritária</span><div class="track" aria-hidden="true"><div class="bar" style="width:22.5%"></div></div><output data-baseline-score="majority.dev">0,225</output></div>
+      <div class="chartrow"><span>TF-IDF + regressão logística</span><div class="track" aria-hidden="true"><div class="bar" style="width:57.1%"></div></div><output data-baseline-score="tfidf_logistic.dev">0,571</output></div>
+    </div>
+    <div class="bars">
+      <h3>Teste · 3.245 textos</h3>
+      <div class="chartrow"><span>Classe majoritária</span><div class="track" aria-hidden="true"><div class="bar" style="width:26.7%"></div></div><output data-baseline-score="majority.test">0,267</output></div>
+      <div class="chartrow"><span>TF-IDF + regressão logística</span><div class="track" aria-hidden="true"><div class="bar" style="width:52.3%"></div></div><output data-baseline-score="tfidf_logistic.test">0,523</output></div>
+    </div>
+  </div>
+  <p>O treinamento usou 6.003 textos da coleção pré-processada dos autores. Foram removidos do treino três textos que também aparecem no teste após normalizar espaços e caixa. No teste, a classe grave teve o menor F1 do baseline, <strong>0,389</strong>.</p>
+  <p class="note">Resultados agregados de uma referência lexical com protocolo próprio. Os valores do artigo aparecem na seção de resultados publicados.</p>
+  <div class="hero-actions"><a class="btn" href="baseline/results.json">Ver métricas em JSON</a><a class="btn secondary" href="https://github.com/fernandomarquesaluno-svg/lia-fernando/tree/main/atividades/deproberta/baseline">Ver protocolo e código</a></div>
+</div>
+</div></section>
+
 <section class="section reveal" id="proximos-passos"><div class="container">
-<div class="section-head"><div><span class="number">06 / PRÓXIMO PASSO ACADÊMICO</span><h2>Como reproduzir<br>depois?</h2></div><p>Um roteiro inicial para a futura reprodução. Hoje o objetivo é compreender o experimento e localizar os artefatos, não refazer o treinamento.</p></div>
+<div class="section-head"><div><span class="number">07 / REPRODUÇÃO DO ESTUDO</span><h2>Como reproduzir o DepRoBERTa?</h2></div><p>Roteiro para repetir o treinamento e a avaliação dos transformers do artigo.</p></div>
 <div class="route">
 <div class="panel"><h3>Checklist de preparação</h3><div class="checklist" id="reproChecklist">
 <label class="checkrow"><input type="checkbox"><span><strong>Localizar os dados</strong><br>Conferir as partições CSV e documentar origem/licença.</span></label>
@@ -188,11 +213,11 @@ body.deck-locked{overflow:hidden}
 <div class="command"><pre id="cloneCode">git clone https://github.com/rafalposwiata/depression-detection-lt-edi-2022.git
 cd depression-detection-lt-edi-2022</pre><button type="button" id="copyCode">Copiar comandos</button></div>
 <ul><li><strong>Dados:</strong> data/preprocessed_dataset/</li><li><strong>Treino:</strong> models/finetune.py</li><li><strong>Avaliação:</strong> models/eval.py</li><li><strong>Modelo pronto:</strong> Hugging Face</li></ul>
-<p class="note">A reprodução integral exige compatibilizar dependências históricas, acesso computacional apropriado e distinguir o teste oficial sem rótulos do conjunto de desenvolvimento. Nenhum experimento foi executado nesta página.</p></aside>
+<p class="note">A reprodução integral exige compatibilizar as dependências originais e dispor de recursos computacionais adequados. O repositório dos autores disponibiliza uma versão rotulada do teste para avaliação posterior.</p></aside>
 </div></div></section>
 
 <section class="section reveal" id="fontes"><div class="container">
-<div class="section-head"><div><span class="number">07 / RASTREABILIDADE</span><h2>Fontes verificáveis.</h2></div><p>Todos os números dos gráficos e divisões de dados foram conferidos no artigo original. Os caminhos para código, dados e modelos pertencem aos autores.</p></div>
+<div class="section-head"><div><span class="number">08 / RASTREABILIDADE</span><h2>Fontes verificáveis.</h2></div><p>As partições e as métricas publicadas têm origem no artigo. Os resultados do Atlas vêm da execução do baseline, com protocolo e métricas disponíveis nesta página.</p></div>
 <div class="sources">
 <a class="panel source" href="https://aclanthology.org/2022.ltedi-1.40/" target="_blank" rel="noopener noreferrer"><div><span class="name">Artigo científico</span><br><small>ACL Anthology · DOI 10.18653/v1/2022.ltedi-1.40</small></div><span class="arrow">↗</span></a>
 <a class="panel source" href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022" target="_blank" rel="noopener noreferrer"><div><span class="name">Repositório oficial</span><br><small>Scripts, instruções e artefatos de pesquisa</small></div><span class="arrow">↗</span></a>
@@ -212,7 +237,7 @@ cd depression-detection-lt-edi-2022</pre><button type="button" id="copyCode">Cop
   <section class="deck-slide" hidden><span class="deck-kicker">05 / Ensemble</span><h2>Duas perspectivas,<br><em>uma decisão.</em></h2><div class="deck-flow"><span>RoBERTa-large · 50%</span><i>+</i><span>DepRoBERTa · 50%</span><i>→</i><span>Classe com maior probabilidade média</span></div><p class="deck-lead">O ensemble combina a média das distribuições softmax dos dois modelos.</p><p class="deck-caption">A simulação interativa disponível na página explora outros pesos apenas como exercício didático.</p></section>
   <section class="deck-slide" hidden><span class="deck-kicker">06 / Resultados publicados</span><h2>O que o estudo<br><em>encontrou?</em></h2><div class="deck-cards"><div class="deck-card"><strong>0,637</strong><span>Macro-F1 · ensemble · desenvolvimento</span></div><div class="deck-card"><strong>0,583</strong><span>Macro-F1 · ensemble · teste oficial</span></div><div class="deck-card"><strong>1º / 31</strong><span>Posição da equipe na tarefa relatada</span></div></div><p class="deck-note">Resultados publicados pelos autores, não uma reprodução. O teste oficial tem desempenho inferior ao desenvolvimento.</p><p class="deck-caption">Tabelas 3 e 4 do artigo.</p></section>
   <section class="deck-slide" hidden><span class="deck-kicker">07 / Limitações</span><h2>O que os números<br><em>não demonstram?</em></h2><div class="deck-cards"><div class="deck-card"><b>Generalização</b><span>Os textos são em inglês e provenientes do Reddit.</span></div><div class="deck-card"><b>Desequilíbrio</b><span>O conjunto de desenvolvimento final tem apenas 90 exemplos da classe grave.</span></div><div class="deck-card"><b>Validade</b><span>Classificação textual não prova condição clínica individual.</span></div></div><p class="deck-lead">A avaliação precisa distinguir tarefas, partições, métricas e usos apropriados.</p></section>
-  <section class="deck-slide" hidden><span class="deck-kicker">08 / Próxima entrega</span><h2>Entender primeiro.<br><em>Reproduzir depois.</em></h2><div class="deck-flow"><span>Obter dataset e código</span><i>→</i><span>Fixar ambiente e baseline</span><i>→</i><span>Executar e registrar Macro-F1</span></div><p class="deck-lead">O artigo, o repositório, as partições e o checkpoint estão linkados na página para iniciar a futura reprodução.</p><p class="deck-note">O trabalho apresentado hoje é análise didática do experimento; não há logs nem resultados próprios de execução.</p></section>
+  <section class="deck-slide" hidden><span class="deck-kicker">08 / Baseline do Atlas</span><h2>Uma referência<br><em>textual.</em></h2><div class="deck-flow"><span>TF-IDF</span><i>→</i><span>Regressão logística</span><i>→</i><span>Macro-F1 de 0,523 no teste</span></div><p class="deck-lead">O protocolo, as métricas por classe e o código estão na seção Baseline textual no DepSign.</p></section>
  </div>
  <div class="deck-progress" aria-hidden="true"><span id="deckProgress" style="width:11.11%"></span></div>
  <div class="deck-bottom"><span class="deck-count" id="deckCount">01 / 09</span><span class="deck-hint">← → navegar · Esc sair</span><div class="deck-controls"><button type="button" class="deck-btn" id="deckPrev" aria-label="Slide anterior">← Anterior</button><button type="button" class="deck-btn" id="deckNext">Próximo →</button></div></div>

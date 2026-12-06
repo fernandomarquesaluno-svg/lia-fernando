@@ -1,0 +1,137 @@
+{
+  "task": "DepSign LT-EDI 2022",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0"
+  },
+  "label_order": [
+    "severe",
+    "moderate",
+    "not depression"
+  ],
+  "files_sha256": {
+    "train": "a1de2bc5950a94d67b23ffa0c3a0511ce53023fd3f88a291e1b4cfe34aa2398e",
+    "dev": "1305ad878acc3c1bef3deeb5d3fcde9aa350f95822a6d90a59bf047e7f3133dc",
+    "test": "1e91f6140f1ab6406004b6602948c12f36c5d9fe4b085d59ebba85c03f5c1caa"
+  },
+  "examples": {
+    "train_published": 6006,
+    "train_used": 6003,
+    "train_excluded": 3,
+    "dev": 1000,
+    "test": 3245,
+    "dev_test_shared_normalized_texts": 1
+  },
+  "results": {
+    "majority": {
+      "dev": {
+        "macro_f1": 0.2251655629139073,
+        "accuracy": 0.51,
+        "f1_by_class": {
+          "severe": 0.0,
+          "moderate": 0.6754966887417219,
+          "not depression": 0.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            90,
+            0
+          ],
+          [
+            0,
+            510,
+            0
+          ],
+          [
+            0,
+            400,
+            0
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.2670853343184337,
+        "accuracy": 0.6684129429892142,
+        "f1_by_class": {
+          "severe": 0.0,
+          "moderate": 0.8012560029553011,
+          "not depression": 0.0
+        },
+        "confusion_matrix": [
+          [
+            0,
+            228,
+            0
+          ],
+          [
+            0,
+            2169,
+            0
+          ],
+          [
+            0,
+            848,
+            0
+          ]
+        ]
+      }
+    },
+    "tfidf_logistic": {
+      "dev": {
+        "macro_f1": 0.571406452212563,
+        "accuracy": 0.64,
+        "f1_by_class": {
+          "severe": 0.3700440528634361,
+          "moderate": 0.684957426679281,
+          "not depression": 0.659217877094972
+        },
+        "confusion_matrix": [
+          [
+            42,
+            38,
+            10
+          ],
+          [
+            78,
+            362,
+            70
+          ],
+          [
+            17,
+            147,
+            236
+          ]
+        ]
+      },
+      "test": {
+        "macro_f1": 0.5225453329952443,
+        "accuracy": 0.6003081664098613,
+        "f1_by_class": {
+          "severe": 0.3887240356083086,
+          "moderate": 0.6907978587815448,
+          "not depression": 0.48811410459587956
+        },
+        "confusion_matrix": [
+          [
+            131,
+            71,
+            26
+          ],
+          [
+            257,
+            1355,
+            557
+          ],
+          [
+            58,
+            328,
+            462
+          ]
+        ]
+      }
+    }
+  }
+}

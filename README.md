@@ -41,8 +41,8 @@ O comparador lado a lado dos dois estudos permanece disponível. A matriz técni
 - Revisão bibliográfica: narrativa, não sistemática PRISMA.
 - Estudos distintos podem compartilhar corpus e unidade amostral.
 - Rótulos de comunidades ou autorrelatos não são diagnósticos clínicos.
-- Estudo DepRoBERTa: **análise didática concluída** (dados, método, métricas, modo apresentação); **reprodução ainda não realizada**.
-- Escopo atual: levantamento e comparação de pesquisas; a página de proposta experimental foi retirada do portal, sem resultados próprios de treinamento de modelos. O histórico permanece no Git.
+- Estudo DepRoBERTa: [análise didática e baseline complementar](https://fernandomarquesaluno-svg.github.io/lia-fernando/atividades/deproberta/#baseline), com macro-F1 de **0,523** no teste para TF-IDF com regressão logística. O [protocolo reprodutível](atividades/deproberta/baseline/README.md) documenta o treinamento e a avaliação.
+- Escopo atual: levantamento e comparação de pesquisas. O baseline é uma avaliação complementar do estudo de caso.
 - Estudo analisado: Kallstenius et al. (2026), *JMIR Mental Health*, DOI [10.2196/98925](https://doi.org/10.2196/98925).
 
 ## Execução

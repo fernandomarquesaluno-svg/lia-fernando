@@ -118,6 +118,22 @@ test('I02: mapa, fichas, filtros, ranking, comparação e gráfico no DOM', asyn
   } finally { dom.window.close(); }
 });
 
+test('I04: o gráfico do baseline corresponde às métricas registradas', () => {
+  const study = 'atividades/deproberta';
+  const {results} = JSON.parse(fs.readFileSync(path.join(root, study, 'baseline/results.json'), 'utf8'));
+  const dom = new JSDOM(fs.readFileSync(path.join(root, study, 'index.html'), 'utf8'));
+  try {
+    const scores = dom.window.document.querySelectorAll('#baseline [data-baseline-score]');
+    assert.equal(scores.length, 4);
+    for (const output of scores) {
+      const [model, split] = output.dataset.baselineScore.split('.');
+      const score = results[model][split].macro_f1;
+      assert.equal(output.textContent, score.toFixed(3).replace('.', ','));
+      assert.equal(output.previousElementSibling.firstElementChild.style.width, `${(score * 100).toFixed(1)}%`);
+    }
+  } finally { dom.window.close(); }
+});
+
 test('I03: rotas do portal, âncoras e filtro da evolução', async () => {
   const pages = ['index.html','contexto.html','metodologia.html','trabalhos.html','evolucao.html','apresentacao.html',
     'atividades/atlas/index.html','atividades/deproberta/index.html','atividades/kallstenius/index.html',
