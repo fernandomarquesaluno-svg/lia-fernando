@@ -73,6 +73,11 @@ body.deck-locked{overflow:hidden}
 .video-study{max-width:960px;margin-inline:auto}.video-study video{display:block;width:100%;aspect-ratio:16 / 9;background:#080f1d;border:1px solid var(--line);border-radius:16px}.video-study figcaption{margin-top:12px;color:var(--muted);font-size:.88rem}
 .baseline-metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;margin-bottom:24px}
 .baseline-metrics h3{margin:0;font-size:1.02rem}
+.baseline-method{margin-top:18px}
+.baseline-method h3{margin:0}
+.baseline-method ol{padding-inline-start:1.4rem}
+.baseline-method li{padding-inline-start:.35rem}
+.baseline-method li + li{margin-top:12px}
 @media(max-width:760px){.baseline-metrics{grid-template-columns:1fr}}
 </style>
 </head>
@@ -197,6 +202,18 @@ body.deck-locked{overflow:hidden}
   <p class="note">Resultados agregados de uma referência lexical com protocolo próprio. Os valores do artigo aparecem na seção de resultados publicados.</p>
   <div class="hero-actions"><a class="btn" href="baseline/results.json">Ver métricas em JSON</a><a class="btn secondary" href="https://github.com/fernandomarquesaluno-svg/lia-fernando/tree/main/atividades/deproberta/baseline">Ver protocolo e código</a></div>
 </div>
+<section class="panel results-box baseline-method" aria-labelledby="como-foi-feito">
+  <h3 id="como-foi-feito">Como o baseline foi feito</h3>
+  <p>Usei o Codex para escrever e executar um script em Python com a biblioteca scikit-learn. A regressão logística treinada pelo script fez as previsões.</p>
+  <ol>
+    <li><strong>Obter os dados.</strong> Usei os CSVs publicados pelos autores do estudo, com 6.006 textos de treino, 1.000 de desenvolvimento e 3.245 de teste. Cada texto tem um rótulo entre as três classes da tarefa.</li>
+    <li><strong>Verificar duplicatas.</strong> Comparei os identificadores e os textos das partições. Depois de uniformizar espaços, maiúsculas e minúsculas, encontrei três textos do teste que também apareciam no treino. Retirei essas três ocorrências do treino, que ficou com 6.003 textos.</li>
+    <li><strong>Transformar texto em números.</strong> O TF-IDF atribuiu pesos a palavras e pares de palavras conforme a frequência de cada termo no texto e no corpus. O script calculou o vocabulário e a frequência inversa dos termos usando o treino, depois reutilizou esses valores no desenvolvimento e no teste.</li>
+    <li><strong>Treinar o classificador.</strong> A regressão logística aprendeu a prever uma das três classes a partir dos textos rotulados, com pesos balanceados por classe. Rodei também um controle que sempre prevê a classe mais frequente do treino.</li>
+    <li><strong>Medir e conferir os resultados.</strong> O script comparou as previsões com os rótulos de desenvolvimento e teste. Calculou o F1 de cada classe e fez a média com pesos iguais para obter o macro-F1. No teste, a regressão logística obteve <strong>0,523</strong> e o controle ficou em <strong>0,267</strong>. Uma segunda execução retornou as mesmas métricas.</li>
+  </ol>
+  <a class="btn" href="https://github.com/fernandomarquesaluno-svg/lia-fernando/blob/main/atividades/deproberta/baseline/run.py">Abrir o script Python</a>
+</section>
 </div></section>
 
 <section class="section reveal" id="proximos-passos"><div class="container">
