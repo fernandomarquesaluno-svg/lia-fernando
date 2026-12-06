@@ -85,3 +85,11 @@ O resultado vale para aquele conjunto e desafio.
 22
 00:01:23,263 --> 00:01:27,632
 Não demonstra eficácia clínica nem capacidade de diagnosticar pessoas.
+
+23
+00:01:29,400 --> 00:01:37,200
+No mesmo conjunto de teste, o Atlas avaliou uma regressão logística. O macro-F1 foi de 0,523.
+
+24
+00:01:37,200 --> 00:01:44,800
+O resultado de 0,583 é da combinação publicada pelos autores. O Atlas não retreinou esses modelos.

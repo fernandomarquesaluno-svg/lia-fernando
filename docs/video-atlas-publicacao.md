@@ -1,3 +1,7 @@
+## Atualização de 06/12/2026
+
+Os três vídeos publicados receberam encerramentos com gráficos e legendas em português, gerados em Python com Pillow, voz Piper pt_BR-faber-medium e montagem em FFmpeg. Durações aproximadas: Atlas 2min56s, evolução 2min39s e DepRoBERTa 1min45s. Valores arredondados do teste: classe majoritária 0,267, regressão logística 0,523 e combinação publicada no artigo 0,583. As medições abaixo descrevem a edição anterior.
+
 # Vídeo do Atlas na página inicial
 
 A página inicial incorpora “A mesma frase, duas histórias”, com narração e legendas em português, duração de 2 min 42 s e demonstração do filtro de idioma, da ficha Amive, do mapa e do comparador. O player usa controles nativos, reprodução inline, capa e carregamento inicial apenas dos metadados. A transcrição pode ser expandida abaixo do vídeo.
