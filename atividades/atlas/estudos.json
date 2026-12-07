@@ -548,7 +548,7 @@
         "evidenceUrl": "https://brasileiraspln.com/livro-pln/3a-edicao/parte-dominios/cap-saude-mental/cap-saude-mental.html",
         "reuseAndCaveat": "A publicação Mendes & Caseli (2024) avalia os textos anotados do projeto Amive; Figueiredo (2026) estuda síntese do mesmo recurso. Não contar as duas publicações como corpora independentes.",
         "reviewedOn": "2026-11-10",
-        "accessAssessment": "Não confirmado quanto ao acesso ao corpus específico",
+        "accessAssessment": "Restrito: a fonte do grupo documenta que os textos originais do Amive não são redistribuídos publicamente devido à sensibilidade; não implica acesso autorizado.",
         "sampleUnit": "postagem",
         "sampleSize": "780 postagens selecionadas (2012–2021)",
         "labelingDetail": "Quatro anotadores de psicologia, psiquiatria ou terapia ocupacional marcaram trechos associados a 21 sinais e um rótulo de postagem indicativa.",
