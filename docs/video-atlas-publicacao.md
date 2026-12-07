@@ -1,6 +1,6 @@
 ## Atualização de 06/12/2026
 
-Os três vídeos publicados receberam encerramentos com gráficos e legendas em português, gerados em Python com Pillow, voz Piper pt_BR-faber-medium e montagem em FFmpeg. Durações aproximadas: Atlas 2min56s, evolução 2min39s e DepRoBERTa 1min45s. Valores arredondados do teste: classe majoritária 0,267, regressão logística 0,523 e combinação publicada no artigo 0,583. As medições abaixo descrevem a edição anterior.
+Os três vídeos publicados receberam encerramentos com gráficos e legendas em português, gerados em Python com Pillow, voz Piper pt_BR-faber-medium e montagem em FFmpeg. Durações aproximadas: Atlas 2min56s, evolução 2min39s e DepRoBERTa 1min45s. Valores arredondados do teste: classe majoritária 0,267, regressão logística 0,523 e combinação publicada no artigo 0,583. Posteriormente, somente o vídeo principal do Atlas foi restaurado à edição original de 2min42s, mantendo a retrospectiva e o DepRoBERTa atualizados. As medições abaixo descrevem a edição original do vídeo principal.
 
 # Vídeo do Atlas na página inicial
 
