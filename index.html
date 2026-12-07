@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Reconstrução do GitHub Pages após renomeação para lia-fernando — 2026-11-13 --><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1d"><meta name="description" content="Projeto acadêmico sobre indicadores textuais de depressão, ansiedade e estresse, com Atlas de evidências e análise de Kallstenius."><meta property="og:title" content="Portal do projeto | Laboratório de IA"><meta property="og:description" content="Projeto acadêmico sobre indicadores textuais de depressão, ansiedade e estresse, com Atlas de evidências e análise de Kallstenius."><title>Portal do projeto | Laboratório de IA</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script><link rel="stylesheet" href="assets/atlas-consolidacao.css"></head><body><a class="skip" href="#principal">Pular para o conteúdo</a><div class="ambient" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><header class="header"><div class="container"><a class="brand" href="index.html" aria-label="Portal de pesquisa, início"><span class="mark">IA</span><span>LAB / PESQUISA</span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="nav" id="main-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="contexto.html">Projeto</a><a href="trabalhos.html">Trabalhos</a><a href="atividades/atlas/">Atlas</a><a href="atividades/kallstenius/">Artigo</a><a href="atividades/deproberta/">DepRoBERTa</a><a href="evolucao.html">Evolução</a><a href="#combinado-entregue">Entregas</a></nav></div></header><main id="principal"><section class="hero home-atlas-hero">
+<!-- Reconstrução do GitHub Pages após renomeação para lia-fernando — 2026-11-13 --><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080f1d"><meta name="description" content="Projeto acadêmico sobre indicadores textuais de depressão, ansiedade e estresse, com Atlas de evidências e análise de Kallstenius."><meta property="og:title" content="Portal do projeto | Laboratório de IA"><meta property="og:description" content="Projeto acadêmico sobre indicadores textuais de depressão, ansiedade e estresse, com Atlas de evidências e análise de Kallstenius."><title>Portal do projeto | Laboratório de IA</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/main.js"></script><link rel="stylesheet" href="assets/atlas-consolidacao.css"><style>.experiment-chart li{grid-template-columns:minmax(0,1.65fr) minmax(2.5rem,1fr) 5ch}.experiment-chart li strong{text-align:right;font-variant-numeric:tabular-nums}#experimento{scroll-margin-top:90px}#experimento .container{border-inline-start:3px solid #7df4db;padding-inline-start:clamp(1rem,3vw,2rem)}@media(max-width:480px){.experiment-chart li{grid-template-columns:minmax(0,1fr) 5ch}.experiment-chart li .result-track{grid-column:1/-1;grid-row:2}}</style></head><body><a class="skip" href="#principal">Pular para o conteúdo</a><div class="ambient" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div><header class="header"><div class="container"><a class="brand" href="index.html" aria-label="Portal de pesquisa, início"><span class="mark">IA</span><span>LAB / PESQUISA</span></a><button class="mobile-toggle" type="button" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="nav" id="main-nav" aria-label="Navegação principal"><a href="index.html" aria-current="page">Início</a><a href="contexto.html">Projeto</a><a href="trabalhos.html">Trabalhos</a><a href="atividades/atlas/">Atlas</a><a href="atividades/kallstenius/">Artigo</a><a href="atividades/deproberta/">DepRoBERTa</a><a href="evolucao.html">Evolução</a><a href="#combinado-entregue">Entregas</a></nav></div></header><main id="principal"><section class="hero home-atlas-hero">
   <div class="orb" aria-hidden="true"></div>
   <div class="container">
     <span class="eyebrow">Laboratório de Inteligência Artificial · Projeto de disciplina</span>
@@ -10,6 +10,7 @@
       <a class="btn alt" href="evolucao.html#video-retrospectiva">Assistir à evolução do Atlas · 2min24s</a>
       <a class="btn alt" href="#video-projeto">Conhecer o Atlas</a>
       <a class="btn" href="atividades/atlas/">Explorar o Atlas</a>
+      <a class="btn alt" href="#experimento">Ver experimento</a>
       <a class="btn alt" href="atividades/atlas/#conexoes">Mapa de relações</a>
       <a class="btn alt" href="atividades/atlas/#comparar">Comparador</a>
     </div>
@@ -41,6 +42,30 @@
 <p>Se estou procurando um estudo com textos em português, posso escolher com base na origem dos dados e em como foram anotados.</p>
 <p>A pesquisa analisa o que foi escrito. Para entender a história da pessoa, a conversa continua.</p>
     </div></details>
+  </div>
+</section>
+<section class="section" id="experimento" aria-labelledby="experimento-title">
+  <div class="container">
+    <div class="sectionhead"><span class="eyebrow">Estudo de caso complementar · avaliação experimental</span><h2 id="experimento-title">Da evidência científica à avaliação experimental</h2><p>Além de organizar e comparar a literatura, o Atlas apresenta um baseline textual executado no benchmark DepSign (LT-EDI 2022): TF-IDF + regressão logística, com controle pela classe majoritária.</p></div>
+    <dl class="result-metrics">
+      <div><dt>Macro-F1 no teste · baseline próprio</dt><dd>0,523</dd></div>
+      <div><dt>Macro-F1 no teste · controle majoritário</dt><dd>0,267</dd></div>
+      <div><dt>Textos de treino utilizados</dt><dd>6.003</dd></div>
+      <div><dt>Textos no teste oficial</dt><dd>3.245</dd></div>
+    </dl>
+    <div class="project-questions">
+      <article><h3>Objetivo</h3><p>Medir o desempenho de uma referência lexical na classificação de três categorias textuais de depressão e contrastá-la com um controle simples.</p></article>
+      <article><h3>Método</h3><p>Dados em inglês do Reddit; remoção de três ocorrências do treino compartilhadas com o teste; TF-IDF ajustado apenas no treino e regressão logística com pesos de classe balanceados.</p></article>
+      <article><h3>Resultado</h3><p>Macro-F1 de 0,571 no desenvolvimento e 0,523 no teste. A classe grave obteve F1 de 0,389 no teste. As métricas são registradas em JSON.</p></article>
+    </div>
+    <h3>Macro-F1 no teste · escala de 0 a 1</h3>
+    <ul class="result-chart experiment-chart" aria-label="Comparação descritiva de macro-F1 no teste">
+      <li><span>Classe majoritária · controle</span><span class="result-track" aria-hidden="true"><i style="--value:26.7085%"></i></span><strong>0,267</strong></li>
+      <li><span>TF-IDF + regressão logística · próprio</span><span class="result-track" aria-hidden="true"><i style="--value:52.2545%"></i></span><strong>0,523</strong></li>
+      <li><span>Ensemble DepRoBERTa · publicado</span><span class="result-track" aria-hidden="true"><i style="--value:58.3%"></i></span><strong>0,583</strong></li>
+    </ul>
+    <p class="result-note">Comparação descritiva: o valor do ensemble vem do artigo de Poświata e Perełkiewicz (2022), não de uma execução própria. Os protocolos diferem, inclusive no tratamento de duplicatas; permanece uma ocorrência textual compartilhada entre desenvolvimento e teste. O baseline não reproduz integralmente o DepRoBERTa nem constitui avaliação clínica.</p>
+    <div class="actions"><a class="btn" href="atividades/deproberta/#baseline">Explorar metodologia e resultados</a><a class="btn alt" href="atividades/deproberta/baseline/results.json">Métricas em JSON</a><a class="btn alt" href="https://github.com/fernandomarquesaluno-svg/lia-fernando/tree/main/atividades/deproberta/baseline">Código e protocolo</a><a class="btn alt" href="https://aclanthology.org/2022.ltedi-1.40/">Artigo original</a></div>
   </div>
 </section>
 <section class="section" aria-labelledby="projeto-title">
