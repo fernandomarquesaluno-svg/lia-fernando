@@ -182,6 +182,21 @@ test('Disponibilidade experimental mostra apenas recursos confirmados e combina 
   try {
     const d = dom.window.document;
     const count = () => d.querySelectorAll('#artifactRows article').length;
+    const category = d.querySelector('.bar-nav .experimental-category');
+    const trigger = category.querySelector('summary');
+    assert.equal(trigger.textContent, 'Disponibilidade Experimental');
+    for (const container of [category, d.querySelector('#disponibilidade .experimental-links')]) {
+      assert.deepEqual([...container.querySelectorAll('a')].map(a => a.getAttribute('href')),
+        ['experimental.html#experimento', 'experimental.html#artefatos']);
+    }
+    trigger.click();
+    assert(category.open);
+    category.querySelector('a').dispatchEvent(new dom.window.KeyboardEvent('keydown', {key:'Escape', bubbles:true}));
+    assert(!category.open);
+    assert.equal(d.activeElement, trigger);
+    trigger.click();
+    click(d, '#experimentalTitle');
+    assert(!category.open);
     const [code, data, guide] = d.querySelectorAll('#artifactFilters input');
     assert.equal(count(), 6);
     assert.equal(d.querySelectorAll('#artifactRows article div a').length, 10);

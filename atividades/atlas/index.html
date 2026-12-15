@@ -141,6 +141,23 @@
 #artifactRows h3,#artifactRows details{grid-column:1/-1;margin:0;font-size:1rem}
 #artifactRows summary{cursor:pointer;font-size:.85rem}
 #artifactRows b{display:block;color:var(--ink)}
+.experimental-category{position:relative}
+.experimental-category summary{cursor:pointer;color:var(--cyan);background:#103333;border:1px solid #437e79;border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:750}
+.experimental-category[open] summary,.experimental-category summary:hover{background:#1b4847}
+.experimental-category div{position:absolute;z-index:2;top:calc(100% + 6px);left:0;width:100%;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0006}
+.bar-nav .experimental-category a{display:flex;width:100%;align-items:center;min-height:44px;border-radius:8px;padding:8px 12px;text-transform:none;letter-spacing:normal;font-size:.9rem}
+.experimental-category a:hover,.experimental-category a:focus-visible{background:var(--surface2);color:var(--cyan)}
+.experimental-links{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}
+@media(min-width:901px){
+ .bar-inner{gap:20px}
+ .bar-nav{gap:clamp(12px,1.45vw,20px);flex-wrap:wrap;padding:8px 0;row-gap:4px}
+ .bar-nav a{font-size:.75rem;letter-spacing:.03em}
+ html.atlas-page{scroll-padding-top:116px}
+}
+@media(max-width:900px){
+ .experimental-category{width:100%}
+ .experimental-category div{position:static;margin-top:4px}
+}
 #artifactFilters label{cursor:pointer}
 #artifactFilters input{accent-color:var(--cyan);margin-right:8px}
 @media(max-width:680px){#artifactFilters,#artifactRows article{grid-template-columns:1fr;gap:10px}}
@@ -155,7 +172,14 @@
  <div class="wrap bar-inner">
   <a href="#inicio" class="logo" aria-label="Atlas: ir ao início"><span class="logo-mark" aria-hidden="true">✳</span> ATLAS<span style="color:var(--cyan)">.IA</span></a>
   <nav class="bar-nav" aria-label="Navegação principal">
-   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="experimental.html">Artefatos</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
+   <details class="experimental-category">
+    <summary>Disponibilidade Experimental</summary>
+    <div>
+     <a href="experimental.html#experimento">Meu experimento</a>
+     <a href="experimental.html#artefatos">Artefatos dos estudos</a>
+    </div>
+   </details>
+   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
    <a href="#comparar">Comparador</a>
    <a class="bar-cta" href="../../trabalhos.html">Voltar aos trabalhos ↗</a>
   </nav>
@@ -315,13 +339,17 @@
  <section class="section" id="disponibilidade" aria-labelledby="experimentalTitle">
   <div class="wrap">
    <div class="section-head">
-    <div><span class="kicker">ARTEFATOS DOS ESTUDOS</span><h2 class="section-title" id="experimentalTitle">Disponibilidade<br><span style="color:var(--cyan)">Experimental</span></h2></div>
+    <div><span class="kicker">EXPERIMENTO E LITERATURA</span><h2 class="section-title" id="experimentalTitle">Disponibilidade<br><span style="color:var(--cyan)">Experimental</span></h2></div>
     <p class="section-copy">Somente recursos confirmados nas fontes vinculadas. Combine os filtros para exigir todos os recursos selecionados. A presença de arquivos ou instruções não comprova a reprodução dos resultados.</p>
    </div>
+   <nav class="experimental-links" aria-label="Disponibilidade Experimental">
+    <a class="action" href="experimental.html#experimento">Meu experimento →</a>
+    <a class="action secondary" href="experimental.html#artefatos">Artefatos dos estudos →</a>
+   </nav>
    <aside class="panel data-panel">
     <h3>Baseline próprio do Atlas · DepSign LT-EDI 2022</h3>
     <p>Executamos TF-IDF com regressão logística. Esse experimento independente não reproduz os transformers do DepRoBERTa e não entra nos indicadores abaixo.</p>
-    <a href="experimental.html#experimento">Ver experimento</a> · <a href="../deproberta/baseline/run.py">Código</a> · <a href="../deproberta/baseline/README.md">Protocolo</a> · <a href="../deproberta/baseline/results.json">Resultados</a>
+    <a href="../deproberta/baseline/run.py">Código</a> · <a href="../deproberta/baseline/README.md">Protocolo</a> · <a href="../deproberta/baseline/results.json">Resultados</a>
    </aside>
    <div id="artifactFilters" role="group" aria-label="Filtrar por recursos confirmados"></div>
    <p id="artifactCount" class="count" role="status"></p>
@@ -899,6 +927,25 @@ init();
 
 <script src="ranking.js"></script>
 <script src="ranking-ui.js"></script>
+<script>
+(() => {
+  const category = document.querySelector('.experimental-category');
+  function closeOutside(event) {
+    if (!category.contains(event.target)) category.open = false;
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  category.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && category.open) {
+      category.open = false;
+      category.querySelector('summary').focus();
+    }
+  });
+  category.addEventListener('click', event => {
+    if (event.target.closest('a')) category.open = false;
+  });
+})();
+</script>
 <script src="disponibilidade.js?v=3"></script>
 <script src="resultados.js" data-source="estudos.json"></script>
 <script src="../../assets/discovery.js" data-kind="atlas" data-source="estudos.json" data-atlas="./" data-home="../../index.html" data-counterpart="https://fernandomarquesaluno-svg.github.io/depression_poject/tabelas/comparativo/"></script>
