@@ -1,5 +1,4 @@
-(() => {
-  const {studies} = JSON.parse(document.getElementById('studiesEmbedded').textContent);
+(async () => {
   const labels = ['Código-fonte', 'Dataset', 'Instruções de reprodução'];
   const filters = document.getElementById('artifactFilters');
   const rows = document.getElementById('artifactRows');
@@ -49,6 +48,18 @@
     ]];
   }
 
+  const embedded = document.getElementById('studiesEmbedded');
+  let studies;
+  try {
+    const data = embedded ? JSON.parse(embedded.textContent) : await fetch('estudos.json').then(response => {
+      if (!response.ok) throw new Error('Catálogo indisponível');
+      return response.json();
+    });
+    studies = data.studies;
+  } catch {
+    document.getElementById('artifactCount').textContent = 'Não foi possível carregar os estudos. Consulte a seção Artefatos no Atlas.';
+    return;
+  }
   const records = studies.map(study => ({study, resources: confirmed(study)}))
     .filter(record => record.resources.some(Boolean));
 

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Disponibilidade Experimental | Atlas de Evidências</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/atlas-consolidacao.css">
+  <script defer src="disponibilidade.js?v=3"></script>
+  <style>
+    main.container{max-width:1120px;padding-block:32px 80px}
+    h1{font-size:clamp(1.95rem,6vw,4.6rem);line-height:1.08;margin:22px 0;overflow-wrap:anywhere}
+    h1 span,#artifactRows a,.back{color:#7df4db}
+    section{margin-top:48px;padding-top:28px;border-top:1px solid #294256}
+    #artifactFilters,.actions{display:flex;flex-wrap:wrap;gap:12px}
+    #artifactFilters label,#artifactRows article{background:#111e2e;border:1px solid #294256;border-radius:16px;padding:18px}
+    #artifactFilters label{cursor:pointer;padding:10px 16px}
+    #artifactFilters input{margin-right:8px;accent-color:#7df4db}
+    #artifactRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px}
+    #artifactRows h3{font-size:1.08rem;margin:0 0 16px}
+    #artifactRows h3 a{color:#eef7ff}
+    #artifactRows b{display:block;color:#adc3d3;font-size:.85rem;margin-top:12px}
+    #artifactRows a{text-decoration:underline;text-underline-offset:3px}
+    #artifactCount{margin:22px 0}
+  </style>
+</head>
+<body>
+<main class="container">
+  <a class="back" href="./">← Atlas de Evidências</a>
+  <h1>Disponibilidade <span>Experimental</span></h1>
+  <p>Consulte os recursos confirmados dos estudos ou veja como o Atlas avaliou um classificador de textos em inglês.</p>
+  <nav class="actions" aria-label="Seções experimentais">
+    <a class="btn" href="#experimento">Meu experimento ↓</a>
+    <a class="btn alt" href="#artefatos">Artefatos dos estudos ↓</a>
+  </nav>
+
+  <section id="experimento" aria-labelledby="proprio">
+    <span class="eyebrow">Meu experimento · DepSign LT-EDI 2022</span>
+    <h2 id="proprio">TF-IDF com regressão logística</h2>
+    <p>O modelo distingue três classes de sinais textuais em postagens do Reddit. O controle sempre prevê a classe mais frequente no treino. A macro-F1 dá o mesmo peso a cada classe.</p>
+    <dl class="result-metrics">
+      <div><dt>Macro-F1 no teste · modelo próprio</dt><dd>0,523</dd></div>
+      <div><dt>Macro-F1 no teste · controle</dt><dd>0,267</dd></div>
+      <div><dt>Textos de treino</dt><dd>6.003</dd></div>
+      <div><dt>Textos de teste</dt><dd>3.245</dd></div>
+    </dl>
+    <p>O Atlas excluiu do treino três textos presentes no teste e ajustou o TF-IDF apenas no treino. Desenvolvimento e teste ainda compartilham um texto normalizado.</p>
+    <p class="result-note">Este experimento próprio não comprova a reprodução do DepRoBERTa. A classificação de textos não fornece diagnóstico clínico.</p>
+    <div class="actions">
+      <a class="btn" href="../deproberta/#baseline">Análise completa</a>
+      <a class="btn alt" href="../deproberta/baseline/run.py">Código Python</a>
+      <a class="btn alt" href="../deproberta/baseline/README.md">Protocolo</a>
+      <a class="btn alt" href="../deproberta/baseline/requirements.txt">Dependências</a>
+      <a class="btn alt" href="../deproberta/baseline/results.json">Resultados em JSON</a>
+    </div>
+  </section>
+
+  <section id="artefatos" aria-labelledby="recursos">
+    <span class="eyebrow">Literatura científica</span>
+    <h2 id="recursos">Artefatos dos estudos</h2>
+    <p>Somente recursos confirmados. Marque uma ou mais opções para exigir todos os recursos selecionados. Os indicadores contam estudos, inclusive quando compartilham um dataset. A disponibilidade dos arquivos não comprova a reprodução dos resultados.</p>
+    <div id="artifactFilters" role="group" aria-label="Recursos necessários"></div>
+    <p id="artifactCount" role="status">Carregando estudos…</p>
+    <div id="artifactRows"></div>
+    <a class="back" href="./#disponibilidade">Consultar no Atlas ↗</a>
+  </section>
+</main>
+</body>
+</html>

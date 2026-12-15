@@ -192,3 +192,20 @@ test('Disponibilidade experimental mostra apenas recursos confirmados e combina 
     assert.deepEqual(errors, []);
   } finally { dom.window.close(); }
 });
+
+test('Página experimental separa as métricas próprias dos artefatos filtráveis', async () => {
+  const {dom, errors} = await open('atividades/atlas/experimental.html');
+  try {
+    const d = dom.window.document;
+    const {results, examples} = require('../atividades/deproberta/baseline/results.json');
+    const scores = [results.tfidf_logistic, results.majority]
+      .map(model => model.test.macro_f1.toFixed(3).replace('.', ','));
+    const sizes = [examples.train_used, examples.test].map(n => n.toLocaleString('pt-BR'));
+    assert.deepEqual([...d.querySelectorAll('#experimento dd')].map(el => el.textContent), [...scores, ...sizes]);
+    assert.equal(d.querySelectorAll('#artifactRows article').length, 6);
+    d.querySelectorAll('#artifactFilters input').forEach(input => input.click());
+    assert.equal(d.querySelectorAll('#artifactRows article').length, 1);
+    assert.equal(d.querySelectorAll('#experimento dd').length, 4);
+    assert.deepEqual(errors, []);
+  } finally { dom.window.close(); }
+});

@@ -155,7 +155,7 @@
  <div class="wrap bar-inner">
   <a href="#inicio" class="logo" aria-label="Atlas: ir ao início"><span class="logo-mark" aria-hidden="true">✳</span> ATLAS<span style="color:var(--cyan)">.IA</span></a>
   <nav class="bar-nav" aria-label="Navegação principal">
-   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="#disponibilidade">Artefatos</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
+   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="experimental.html">Artefatos</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
    <a href="#comparar">Comparador</a>
    <a class="bar-cta" href="../../trabalhos.html">Voltar aos trabalhos ↗</a>
   </nav>
@@ -171,6 +171,8 @@
    <div class="hero-actions">
     <a class="action" href="#conexoes">Explorar relações científicas <span aria-hidden="true">↗</span></a>
     <a class="action secondary" href="#comparar">Comparar métodos <span aria-hidden="true">⇄</span></a>
+    <a class="action secondary" href="experimental.html">Disponibilidade Experimental ↗</a>
+    <a class="action secondary" href="experimental.html#experimento">Meu experimento ↗</a>
     <a class="action secondary" href="./matriz-cientifica-33.html">Matriz técnica de 33 estudos ↗</a>
     <a class="action secondary" href="../deproberta/">▶ Apresentar estudo DepRoBERTa ↗</a>
    </div>
@@ -319,7 +321,7 @@
    <aside class="panel data-panel">
     <h3>Baseline próprio do Atlas · DepSign LT-EDI 2022</h3>
     <p>Executamos TF-IDF com regressão logística. Esse experimento independente não reproduz os transformers do DepRoBERTa e não entra nos indicadores abaixo.</p>
-    <a href="../deproberta/#baseline">Ver experimento</a> · <a href="../deproberta/baseline/run.py">Código</a> · <a href="../deproberta/baseline/README.md">Protocolo</a> · <a href="../deproberta/baseline/results.json">Resultados</a>
+    <a href="experimental.html#experimento">Ver experimento</a> · <a href="../deproberta/baseline/run.py">Código</a> · <a href="../deproberta/baseline/README.md">Protocolo</a> · <a href="../deproberta/baseline/results.json">Resultados</a>
    </aside>
    <div id="artifactFilters" role="group" aria-label="Filtrar por recursos confirmados"></div>
    <p id="artifactCount" class="count" role="status"></p>
@@ -897,7 +899,7 @@ init();
 
 <script src="ranking.js"></script>
 <script src="ranking-ui.js"></script>
-<script src="disponibilidade.js?v=2"></script>
+<script src="disponibilidade.js?v=3"></script>
 <script src="resultados.js" data-source="estudos.json"></script>
 <script src="../../assets/discovery.js" data-kind="atlas" data-source="estudos.json" data-atlas="./" data-home="../../index.html" data-counterpart="https://fernandomarquesaluno-svg.github.io/depression_poject/tabelas/comparativo/"></script>
 </body></html>
