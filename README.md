@@ -16,7 +16,7 @@ Portal web multipágina, responsivo e interativo, inspirado no Atlas de Evidênc
 | `/atividades/atlas/` | Trabalho 02 — Atlas científico interativo |
 | [Disponibilidade Experimental](atividades/atlas/experimental.html) | Busca de artefatos confirmados e [experimento próprio](atividades/atlas/experimental.html#experimento) no DepSign com métricas e matriz de confusão de teste e desenvolvimento a partir de `atividades/deproberta/baseline/results.json` |
 | `/atividades/kallstenius/` | Trabalho 03 — análise científica de Kallstenius et al. (2026) |
-| `/atividades/deproberta/` | Trabalho 04 — análise e apresentação interativa do DepRoBERTa (ACL 2022) |
+| `/atividades/deproberta/` | Trabalho 04 — DepRoBERTa (ACL 2022), [artefatos confirmados](atividades/deproberta/#disponibilidade), [baseline independente](atividades/deproberta/#baseline) e [roteiro de gravação](atividades/deproberta/#roteiro) com apresentação interativa |
 | `/evolucao.html` | Diário de evolução e decisões |
 
 As antigas rotas `/atlas.html`, `/levantamento.html` e `/kallstenius.html` redirecionam às respectivas páginas da pasta `/atividades/`.

@@ -256,3 +256,40 @@ test('Página experimental separa as métricas próprias dos artefatos filtráve
     assert.deepEqual(errors, []);
   } finally { dom.window.close(); }
 });
+
+test('DepRoBERTa integra recursos, painel independente e slides experimentais', async () => {
+  const {dom, errors} = await open('atividades/deproberta/index.html');
+  try {
+    const d = dom.window.document;
+    const {results} = require('../atividades/deproberta/baseline/results.json');
+    assert.equal(d.querySelectorAll('#artifactRows article').length, 6);
+    d.querySelectorAll('#artifactFilters input').forEach(box => box.click());
+    assert.equal(d.querySelectorAll('#artifactRows article').length, 1);
+    assert.match(d.querySelector('#artifactRows').textContent, /DepRoBERTa/);
+    const articleSplit = () => d.querySelector('#resultados [data-split][aria-pressed=true]').dataset.split;
+    const before = articleSplit();
+    click(d, '#split [data-split=dev]');
+    assert.equal(articleSplit(), before);
+    click(d, '#resultados [data-split=test]');
+    assert.equal(d.querySelector('#split [aria-pressed=true]').dataset.split, 'dev');
+    click(d, '#split [data-split=test]');
+    const values = selector => [...d.querySelectorAll(selector)].map(el => el.textContent);
+    assert.deepEqual(values('#matrix tr:first-child td').slice(0, 3), results.tfidf_logistic.test.confusion_matrix[0].map(String));
+    click(d, '#experimentOpen');
+    assert(!d.querySelector('#experimentSlide').hidden);
+    assert.equal(d.querySelector('#deckCount').textContent, '01 / 05');
+    assert(d.querySelector('#deckPrev').disabled);
+    click(d, '#deckNext');
+    click(d, '#deckNext');
+    assert.deepEqual(values('.deck-slide:not([hidden]) strong').slice(0, 2),
+      [results.tfidf_logistic, results.majority].map(row => row.test.macro_f1.toFixed(3).replace('.', ',')));
+    click(d, '#deckNext');
+    assert.deepEqual(values('.deck-slide:not([hidden]) strong'), results.tfidf_logistic.test.confusion_matrix[0].map(String));
+    click(d, '#deckClose');
+    assert.equal(d.activeElement.id, 'experimentOpen');
+    click(d, '#presentationOpen');
+    assert(!d.querySelector('.deck-slide').hidden);
+    assert.equal(d.querySelector('#deckCount').textContent, '01 / 13');
+    assert.deepEqual(errors, []);
+  } finally { dom.window.close(); }
+});

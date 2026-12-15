@@ -51,7 +51,7 @@
   const embedded = document.getElementById('studiesEmbedded');
   let studies;
   try {
-    const data = embedded ? JSON.parse(embedded.textContent) : await fetch('estudos.json').then(response => {
+    const data = embedded ? JSON.parse(embedded.textContent) : await fetch(rows.dataset.source || 'estudos.json').then(response => {
       if (!response.ok) throw new Error('Catálogo indisponível');
       return response.json();
     });

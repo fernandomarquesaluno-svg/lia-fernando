@@ -7,10 +7,11 @@
   const percent = n => n.toLocaleString('pt-BR', {style: 'percent', minimumFractionDigits: 1});
 
   // Ilustração de fundo, independente dos gráficos de desempenho.
-  for (let i = 0; i < 22; i++) {
+  const waves = get('waves');
+  for (let i = 0; waves && i < 22; i++) {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', `M0 ${118-i*2} C95 ${140-i*6} 100 ${-65+i*9} 210 ${82+i*2} S304 ${-80+i*13} 420 ${84-i*2}`);
-    get('waves').append(path);
+    waves.append(path);
   }
 
   function add(parent, tag, text) {
