@@ -1,22 +1,56 @@
 (() => {
   const {studies} = JSON.parse(document.getElementById('studiesEmbedded').textContent);
   const labels = ['Código-fonte', 'Dataset', 'Instruções de reprodução'];
-  const states = {available: 'Disponível', blocked: 'Indisponível', unknown: 'Não verificado'};
   const filters = document.getElementById('artifactFilters');
   const rows = document.getElementById('artifactRows');
 
-  const records = studies.map(study => {
-    const audit = study.datasetAudit;
-    // A ficha 3 documenta o código dos autores. O roteiro é do Atlas.
-    const depRoBERTa = study.id === 3 && audit.datasetUrl?.includes('/rafalposwiata/');
-    const dataState = audit.accessStatus === 'publico' && audit.datasetUrl ? 'available'
-      : ['restrito', 'controlado'].includes(audit.accessStatus) ? 'blocked' : 'unknown';
-    return {study, resources: [
-      depRoBERTa ? {state:'available', url:audit.datasetUrl} : {state:'unknown'},
-      {state:dataState, url:audit.datasetUrl},
-      depRoBERTa ? {state:'available', url:'../deproberta/#proximos-passos'} : {state:'unknown'}
-    ]};
-  });
+  // Somente arquivos e roteiros conferidos. Fixar a revisão evita que os
+  // links mudem quando os autores atualizarem a branch padrão.
+  const evidence = {
+    1: {
+      repo: 'kharrigian/emnlp-2020-mental-health-generalization',
+      revision: '1d99c941f728a8edf483a3ea7ddd389c111d9806',
+      code: ['mhlib/model', 'Modelos e validação'],
+      guide: ['#pipeline', 'Etapas do experimento']
+    },
+    3: {
+      repo: 'rafalposwiata/depression-detection-lt-edi-2022',
+      revision: 'f3d923bc7b0d25137c90d9839c5266c250183747',
+      code: ['models', 'DepRoBERTa · treino e avaliação'],
+      data: ['data/preprocessed_dataset', 'DepSign · treino, desenvolvimento e teste'],
+      guide: ['../deproberta/#proximos-passos', 'Roteiro do Atlas']
+    },
+    5: {
+      repo: 'SteveKGYang/MentalLLaMA',
+      revision: '42cd29dfb91092843daae53ec162c75605d753ff',
+      code: ['src', 'Scripts de avaliação'],
+      guide: ['#model-evaluation', 'Comandos de avaliação']
+    },
+    11: {
+      repo: 'agircc/agir-dreaddit-experiments',
+      revision: 'f0a995d43efcc2d13be825cbe6ce295a48b40a67',
+      data: ['dataset', 'Dreaddit · cópia pública dos CSVs']
+    }
+  };
+  const setembroBR = 'https://drive.google.com/drive/folders/1MXFRs0u8iF1RNUWABTA0Oz8_Ix1skqZT';
+
+  function confirmed(study) {
+    const url = study.datasetAudit?.datasetUrl;
+    if ([6, 7].includes(study.id) && url === setembroBR) {
+      return [null, [url, 'SetembroBR · anxiety.zip e depression.zip'], null];
+    }
+    const source = evidence[study.id];
+    if (!source || url !== 'https://github.com/' + source.repo) return [];
+    const base = url + '/tree/' + source.revision;
+    const folder = entry => entry && [base + '/' + entry[0], entry[1]];
+    const guide = source.guide;
+    return [folder(source.code), folder(source.data), guide && [
+      guide[0].startsWith('#') ? base + guide[0] : guide[0], guide[1]
+    ]];
+  }
+
+  const records = studies.map(study => ({study, resources: confirmed(study)}))
+    .filter(record => record.resources.some(Boolean));
 
   function add(parent, tag, text, url) {
     const el = document.createElement(tag);
@@ -26,43 +60,33 @@
     return el;
   }
 
-  const selects = labels.map(label => {
-    const field = add(filters, 'div', '');
-    field.className = 'field';
-    const select = add(add(field, 'label', label), 'select', '');
-    select.add(new Option('Todos os estados', ''));
-    for (const [value, name] of Object.entries(states)) select.add(new Option(name, value));
-    return select;
+  const checks = labels.map(label => {
+    const field = add(filters, 'label', '');
+    const input = add(field, 'input', '');
+    input.type = 'checkbox';
+    field.append(label);
+    return input;
   });
 
   function render() {
     const matches = records.filter(({resources}) =>
-      selects.every((select, i) => !select.value || resources[i].state === select.value));
+      checks.every((check, i) => !check.checked || resources[i]));
     const totals = labels.map((label, i) =>
-      label + ' · ' + matches.filter(r => r.resources[i].state === 'available').length);
+      label + ' · ' + matches.filter(r => r.resources[i]).length);
     document.getElementById('artifactCount').textContent =
-      matches.length + ' de ' + records.length + ' referências' +
-      (matches.length ? ' — Recursos disponíveis na seleção: ' + totals.join(' | ') : ' — Nenhuma combinação encontrada.');
+      matches.length + ' de ' + records.length + ' referências com recursos confirmados' +
+      (matches.length ? ' — Estudos por recurso na seleção: ' + totals.join(' | ') : ' — Nenhuma combinação encontrada.');
     rows.replaceChildren();
     rows.scrollTop = 0;
     for (const {study, resources} of matches) {
       const article = add(rows, 'article', '');
       add(add(article, 'h3', ''), 'a', study.id + '. ' + study.title, study.url);
-      resources.forEach(({state, url}, i) => {
+      resources.forEach((resource, i) => {
+        if (!resource) return;
         const cell = add(article, 'div', '');
         add(cell, 'b', labels[i]);
-        if (state === 'available') {
-          add(cell, 'a', states[state] + (i === 2 ? ' · roteiro do Atlas' : '') + ' ↗', url);
-        } else {
-          add(cell, 'span', states[state]).className = state;
-          if (url) add(cell, 'a', ' · Consultar acesso', url);
-        }
+        add(cell, 'a', resource[1] + ' ↗', resource[0]);
       });
-      const audit = study.datasetAudit;
-      const details = add(article, 'details', '');
-      add(details, 'summary', audit.name);
-      add(details, 'p', audit.accessEvidence);
-      if (audit.evidenceUrl) add(details, 'a', 'Fonte da auditoria ↗', audit.evidenceUrl);
     }
   }
   filters.addEventListener('change', render);

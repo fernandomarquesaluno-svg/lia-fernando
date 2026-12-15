@@ -172,22 +172,23 @@ test('I03: rotas do portal, âncoras e filtro da evolução', async () => {
   } finally { dom.window.close(); }
 });
 
-test('Disponibilidade experimental combina filtros e distingue acesso de reprodução', async () => {
+test('Disponibilidade experimental mostra apenas recursos confirmados e combina filtros', async () => {
   const {dom, errors} = await open('atividades/atlas/index.html');
-  const d = dom.window.document;
-  const count = () => d.querySelectorAll('#artifactRows article').length;
-  const filter = (n, state) => value(dom, '#artifactFilters .field:nth-child(' + n + ') select', state);
-  assert.equal(count(), 33);
-  filter(2, 'blocked');
-  assert.equal(count(), 10);
-  filter(2, 'available');
-  assert.equal(count(), 5);
-  filter(1, 'available');
-  assert.equal(count(), 1);
-  assert.match(d.querySelector('#artifactRows').textContent, /DepRoBERTa/);
-  filter(3, 'unknown');
-  assert.equal(count(), 0);
-  assert.match(d.querySelector('#artifactCount').textContent, /Nenhuma/);
-  assert.deepEqual(errors, []);
-  dom.window.close();
+  try {
+    const d = dom.window.document;
+    const count = () => d.querySelectorAll('#artifactRows article').length;
+    const [code, data, guide] = d.querySelectorAll('#artifactFilters input');
+    assert.equal(count(), 6);
+    assert.equal(d.querySelectorAll('#artifactRows article div a').length, 10);
+    assert.doesNotMatch(d.querySelector('#artifactRows').textContent, /não verificado|indisponível/i);
+    data.click();
+    assert.equal(count(), 4);
+    code.click();
+    guide.click();
+    assert.equal(count(), 1);
+    assert.match(d.querySelector('#artifactRows').textContent, /DepRoBERTa/);
+    data.click();
+    assert.equal(count(), 3);
+    assert.deepEqual(errors, []);
+  } finally { dom.window.close(); }
 });
