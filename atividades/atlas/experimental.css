@@ -87,3 +87,15 @@ button:disabled { color: var(--muted); cursor: default; }
 #video video { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:16px; background:var(--bg); }
 #video .back { margin-top:6px; }
 @media(max-width:800px){ #video {grid-template-columns:1fr; gap:18px;} }
+#analise h3 { margin-top: 26px; }
+#analise p, #analise li, #roteiro-artigo p { max-width: 84ch; }
+#analise li { margin-bottom: 10px; color: #c5d6e4; }
+#analise strong { color: var(--ink); }
+#analise p a, #roteiro-artigo a { color: var(--cyan); text-decoration: underline; }
+#analise .matrix-scroll, #analise .files { margin-top: 18px; }
+#analise th, #analise td { padding: 10px 6px; }
+#analise tbody th { font-size: .9rem; }
+#roteiro-artigo { overflow-wrap: anywhere; }
+@media(max-width: 520px) {
+  #analise th, #analise td, #analise tbody th { padding: 6px 2px; overflow-wrap: anywhere; font-size: .78rem; }
+}

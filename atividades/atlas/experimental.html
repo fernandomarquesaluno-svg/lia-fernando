@@ -7,8 +7,17 @@
   <link rel="stylesheet" href="../../assets/style.css">
   <meta name="description" content="Compare o baseline do Atlas no DepSign com o controle majoritário e consulte código, datasets e instruções confirmados nos estudos.">
   <link rel="stylesheet" href="experimental.css">
-  <script defer src="experimental.js"></script>
-  <script defer src="disponibilidade.js?v=4"></script>
+  <script defer src="experimental.js?v=7"></script>
+  <script defer src="disponibilidade.js?v=7"></script>
+  <script>
+    // Os painéis acima do destino ganham altura após a leitura dos dois JSONs.
+    document.addEventListener('DOMContentLoaded', async () => {
+      const hash = location.hash;
+      if (!['#experimento', '#analise', '#roteiro-artigo'].includes(hash)) return;
+      await Promise.all([atlasArtifactsReady, atlasExperimentReady]);
+      if (location.hash === hash) document.querySelector(hash).scrollIntoView({behavior: 'instant'});
+    });
+  </script>
 </head>
 <body>
 <a href="#experimento" class="skip">Ir aos resultados</a>
@@ -18,6 +27,7 @@
     <a href="#video">Vídeo</a>
     <a href="#artefatos">Disponibilidade Experimental</a>
     <a href="#experimento">Meu experimento</a>
+    <a href="#analise">Análise completa</a>
   </nav>
 </header>
 <main class="container">
@@ -102,17 +112,44 @@
       </div>
       <p id="finding" role="status"></p>
     </div>
-    <p id="fallback">Consulte as métricas na <a href="../deproberta/#baseline">análise completa do experimento</a>.</p>
-    <details>
-      <summary>Método, interpretação e limitações</summary>
-      <p>Usei Python e scikit-learn para representar palavras e pares de palavras com TF-IDF. Treinei uma regressão logística com pesos balanceados por classe e comparei as previsões com as anotações do DepSign.</p>
-      <p>O controle sempre prevê a classe moderada, a mais frequente no treino. A acurácia mede a proporção total de acertos. A macro-F1 dá o mesmo peso ao F1 de cada classe, mesmo quando há poucos exemplos. As diferenças usam os valores do JSON antes do arredondamento.</p>
-      <p>O Atlas excluiu do treino três textos presentes no teste e ajustou o TF-IDF apenas no treino. Desenvolvimento e teste ainda compartilham um texto normalizado.</p>
-      <p>O experimento avalia rótulos textuais. Ele não fornece diagnóstico clínico nem comprova a reprodução do DepRoBERTa.</p>
-    </details>
+    <p id="fallback">Consulte as métricas na <a href="#analise">análise completa do experimento</a>.</p>
+    <a class="back" href="#analise">Ver análise completa ↓</a>
+  </section>
+
+  <section id="analise" aria-labelledby="analise-title">
+    <span class="eyebrow">03 / DepSign LT-EDI 2022</span>
+    <h2 id="analise-title">Análise completa do experimento</h2>
+    <p>Uma regressão logística consegue distinguir as três classes melhor do que prever sempre a classe mais frequente? No teste, o modelo acertou exemplos das três classes e obteve macro-F1 de <strong>0,523</strong>. O controle acertou mais textos no total, mas errou todos os textos das classes grave e sem depressão.</p>
+
+    <div class="matrix-scroll">
+      <table aria-label="Desempenho por modelo e partição">
+        <thead><tr><th scope="col">Modelo</th><th scope="col">Partição</th><th scope="col">Macro-F1</th><th scope="col">Acurácia</th></tr></thead>
+        <tbody>
+          <tr data-result="majority.dev"><th scope="row">Controle majoritário</th><td>Desenvolvimento</td><td>0,225</td><td>51,0%</td></tr>
+          <tr data-result="tfidf_logistic.dev"><th scope="row">TF-IDF + regressão logística</th><td>Desenvolvimento</td><td>0,571</td><td>64,0%</td></tr>
+          <tr data-result="majority.test"><th scope="row">Controle majoritário</th><td>Teste</td><td>0,267</td><td>66,8%</td></tr>
+          <tr data-result="tfidf_logistic.test"><th scope="row">TF-IDF + regressão logística</th><td>Teste</td><td>0,523</td><td>60,0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Por que as métricas favorecem modelos diferentes?</h3>
+    <p>Dos 3.245 textos de teste, 2.169 têm a anotação moderada. Prever sempre essa classe rende 66,8% de acurácia. A macro-F1 dá o mesmo peso ao F1 de cada classe. Como o controle tem F1 zero em duas delas, sua média cai para 0,267.</p>
+    <p>Com o modelo próprio, a macro-F1 passou de 0,571 no desenvolvimento para 0,523 no teste. A maior queda de F1 ocorreu na classe sem depressão, de 0,659 para 0,488. Essa diferença entre partições não identifica a causa da queda.</p>
+    <h3>Onde o modelo errou no teste?</h3>
+    <ul>
+      <li><strong>Grave · F1 de 0,389.</strong> O modelo acertou 131 dos 228 textos. Dos 97 erros, 71 receberam a previsão moderada e 26, sem depressão. Outros 315 textos foram classificados como graves por engano.</li>
+      <li><strong>Moderada · F1 de 0,691.</strong> Foram 1.355 acertos em 2.169 textos. A confusão mais frequente foi prever sem depressão em 557 casos.</li>
+      <li><strong>Sem depressão · F1 de 0,488.</strong> Foram 462 acertos em 848 textos. O modelo classificou 328 como moderados e 58 como graves.</li>
+    </ul>
+    <h3>Como conduzi o experimento</h3>
+    <p>Usei o Codex para escrever e executar o script em Python com scikit-learn. Parti dos CSVs em inglês publicados pelos autores do DepRoBERTa. Após normalizar espaços e caixa, removi do treino três textos presentes no teste. Restaram 6.003 exemplos de treino, 1.000 de desenvolvimento e 3.245 de teste.</p>
+    <p>Ajustei o vocabulário e os pesos do TF-IDF apenas no treino, com palavras e pares de palavras presentes em pelo menos dois documentos e frequência sublinear. Usei regressão logística com pesos de classe balanceados, C = 1, solver lbfgs e até 1.000 iterações. Fixei os parâmetros antes da avaliação.</p>
+    <h3>Limites e reprodutibilidade</h3>
+    <p>Desenvolvimento e teste compartilham um texto normalizado. Os resultados descrevem anotações de postagens em inglês do Reddit e não permitem diagnóstico clínico ou conclusões sobre textos em português.</p>
+    <p>O <a href="https://aclanthology.org/2022.ltedi-1.40/">artigo do DepRoBERTa</a> relata macro-F1 de 0,583 para o ensemble no teste. A preparação dos dados e a seleção dos modelos diferem. A execução do Atlas não reproduziu os transformers nem permite atribuir a diferença apenas à arquitetura.</p>
+    <p>O protocolo registra os comandos e a revisão dos dados. O JSON reúne versões, hashes SHA-256, métricas e matrizes de confusão.</p>
     <div class="files">
       <a href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022/tree/f3d923bc7b0d25137c90d9839c5266c250183747/data/preprocessed_dataset">Dados do DepSign</a>
-      <a href="../deproberta/#baseline">Análise completa →</a>
       <a href="../deproberta/baseline/run.py">Código Python</a>
       <a href="../deproberta/baseline/README.md">Protocolo</a>
       <a href="../deproberta/baseline/requirements.txt">Dependências</a>
@@ -120,6 +157,10 @@
     </div>
   </section>
 
+  <details id="roteiro-artigo" open>
+    <summary>Referência científica · Roteiro do Atlas para o DepRoBERTa</summary>
+    <p>Para investigar a reprodução do artigo, confira a licença e as partições em <code>data/preprocessed_dataset</code> no <a href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022/tree/f3d923bc7b0d25137c90d9839c5266c250183747">repositório dos autores</a>. Prepare um ambiente isolado conforme o README, revise o pré-processamento e confira os scripts <code>models/finetune.py</code> e <code>models/eval.py</code>. Registre os parâmetros, as versões e as divergências da macro-F1 em relação às tabelas do artigo. Essa etapa permanece proposta.</p>
+  </details>
 </main>
 </body>
 </html>

@@ -62,7 +62,7 @@ test('I01: a página inicial apresenta objetivo, links diretos e contagens dinâ
       );
     } finally { context.window.close(); }
     assert.deepEqual([...d.querySelectorAll('[data-atlas-results] .result-metrics dd')].map(el => el.textContent), ['33', '25/33', '8', '16']);
-    for (const href of ['atividades/atlas/#conexoes','atividades/atlas/#comparar','atividades/deproberta/#video','evolucao.html']) {
+    for (const href of ['atividades/atlas/#conexoes','atividades/atlas/#comparar','atividades/atlas/experimental.html#video','evolucao.html']) {
       assert(d.querySelector('a[href="' + href + '"]'));
     }
     assert.deepEqual(errors, []);
@@ -123,18 +123,17 @@ test('I02: mapa, fichas, filtros, ranking, comparação e gráfico no DOM', asyn
   } finally { dom.window.close(); }
 });
 
-test('I04: o gráfico do baseline corresponde às métricas registradas', () => {
-  const study = 'atividades/deproberta';
-  const {results} = JSON.parse(fs.readFileSync(path.join(root, study, 'baseline/results.json'), 'utf8'));
-  const dom = new JSDOM(fs.readFileSync(path.join(root, study, 'index.html'), 'utf8'));
+test('I04: análise completa confere com os resultados das duas partições', () => {
+  const {results} = require('../atividades/deproberta/baseline/results.json');
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'atividades/atlas/experimental.html'), 'utf8'));
   try {
-    const scores = dom.window.document.querySelectorAll('#baseline [data-baseline-score]');
-    assert.equal(scores.length, 4);
-    for (const output of scores) {
-      const [model, split] = output.dataset.baselineScore.split('.');
-      const score = results[model][split].macro_f1;
-      assert.equal(output.textContent, score.toFixed(3).replace('.', ','));
-      assert.equal(output.previousElementSibling.firstElementChild.style.width, `${(score * 100).toFixed(1)}%`);
+    const rows = dom.window.document.querySelectorAll('#analise tr[data-result]');
+    assert.equal(rows.length, 4);
+    for (const row of rows) {
+      const [model, split] = row.dataset.result.split('.');
+      const result = results[model][split];
+      assert.equal(row.cells[2].textContent, result.macro_f1.toFixed(3).replace('.', ','));
+      assert.equal(row.cells[3].textContent, (100 * result.accuracy).toFixed(1).replace('.', ',') + '%');
     }
   } finally { dom.window.close(); }
 });
@@ -176,7 +175,7 @@ test('I03: rotas do portal, âncoras e filtro da evolução', async () => {
     const before = d.querySelectorAll('.event').length;
     click(d, '[data-filter="site"]');
     assert(d.querySelectorAll('.event:not([hidden])').length < before);
-    assert(d.querySelector('.event:not([hidden]) a[href="atividades/deproberta/#video"]'));
+    assert(d.querySelector('.event:not([hidden]) a[href="atividades/atlas/experimental.html#video"]'));
     click(d, '[data-filter="todos"]');
     assert.equal(d.querySelectorAll('.event:not([hidden])').length, before);
     assert.deepEqual(errors, []);
@@ -268,39 +267,11 @@ test('Página experimental separa as métricas próprias dos artefatos filtráve
   } finally { dom.window.close(); }
 });
 
-test('DepRoBERTa integra recursos, painel independente e slides experimentais', async () => {
-  const {dom, errors} = await open('atividades/deproberta/index.html');
-  try {
-    const d = dom.window.document;
-    const {results} = require('../atividades/deproberta/baseline/results.json');
-    assert.equal(d.querySelectorAll('#artifactRows article').length, 6);
-    d.querySelectorAll('#artifactFilters input').forEach(box => box.click());
-    assert.equal(d.querySelectorAll('#artifactRows article').length, 1);
-    assert.match(d.querySelector('#artifactRows').textContent, /DepRoBERTa/);
-    const articleSplit = () => d.querySelector('#resultados [data-split][aria-pressed=true]').dataset.split;
-    const before = articleSplit();
-    click(d, '#split [data-split=dev]');
-    assert.equal(articleSplit(), before);
-    click(d, '#resultados [data-split=test]');
-    assert.equal(d.querySelector('#split [aria-pressed=true]').dataset.split, 'dev');
-    click(d, '#split [data-split=test]');
-    const values = selector => [...d.querySelectorAll(selector)].map(el => el.textContent);
-    assert.deepEqual(values('#matrix tr:first-child td').slice(0, 3), results.tfidf_logistic.test.confusion_matrix[0].map(String));
-    click(d, '#experimentOpen');
-    assert(!d.querySelector('#experimentSlide').hidden);
-    assert.equal(d.querySelector('#deckCount').textContent, '01 / 05');
-    assert(d.querySelector('#deckPrev').disabled);
-    click(d, '#deckNext');
-    click(d, '#deckNext');
-    assert.deepEqual(values('.deck-slide:not([hidden]) strong').slice(0, 2),
-      [results.tfidf_logistic, results.majority].map(row => row.test.macro_f1.toFixed(3).replace('.', ',')));
-    click(d, '#deckNext');
-    assert.deepEqual(values('.deck-slide:not([hidden]) strong'), results.tfidf_logistic.test.confusion_matrix[0].map(String));
-    click(d, '#deckClose');
-    assert.equal(d.activeElement.id, 'experimentOpen');
-    click(d, '#presentationOpen');
-    assert(!d.querySelector('.deck-slide').hidden);
-    assert.equal(d.querySelector('#deckCount').textContent, '01 / 13');
-    assert.deepEqual(errors, []);
-  } finally { dom.window.close(); }
+test('O endereço antigo encaminha o baseline à análise e não contém vídeo', () => {
+  const legacy = path.join(root, 'atividades/deproberta');
+  const html = fs.readFileSync(path.join(legacy, 'index.html'), 'utf8');
+  assert.match(html, /'#baseline', 'analise'/);
+  assert.doesNotMatch(html, /<video/);
+  assert(!fs.existsSync(path.join(legacy, 'DepRoBERTa.mp4')));
+  assert(fs.existsSync(path.join(legacy, 'baseline/run.py')));
 });

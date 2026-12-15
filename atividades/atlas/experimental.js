@@ -1,4 +1,4 @@
-(async () => {
+const atlasExperimentReady = (async () => {
   const get = id => document.getElementById(id);
   const names = {severe: 'Grave', moderate: 'Moderada', 'not depression': 'Sem depressão'};
   const number = n => n.toLocaleString('pt-BR');

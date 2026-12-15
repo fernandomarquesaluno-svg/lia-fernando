@@ -1,4 +1,4 @@
-(async () => {
+const atlasArtifactsReady = (async () => {
   const labels = ['Código-fonte', 'Dataset', 'Instruções de reprodução'];
   const filters = document.getElementById('artifactFilters');
   const rows = document.getElementById('artifactRows');
@@ -17,7 +17,7 @@
       revision: 'f3d923bc7b0d25137c90d9839c5266c250183747',
       code: ['models', 'DepRoBERTa · treino e avaliação'],
       data: ['data/preprocessed_dataset', 'DepSign · treino, desenvolvimento e teste'],
-      guide: ['../deproberta/#proximos-passos', 'Roteiro do Atlas']
+      guide: ['experimental.html#roteiro-artigo', 'Roteiro do Atlas']
     },
     5: {
       repo: 'SteveKGYang/MentalLLaMA',

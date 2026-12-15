@@ -16,7 +16,6 @@ Portal web multipágina, responsivo e interativo, inspirado no Atlas de Evidênc
 | `/atividades/atlas/` | Trabalho 02 — Atlas científico interativo |
 | [Experimentos](atividades/atlas/experimental.html) | [Vídeo de 43 segundos](atividades/atlas/experimental.html#video) com narração em português brasileiro (HeyGen, voz Murilo) e legendas WebVTT. Busca de artefatos confirmados e [experimento próprio](atividades/atlas/experimental.html#experimento) no DepSign com métricas e matriz de confusão de teste e desenvolvimento a partir de `atividades/deproberta/baseline/results.json` |
 | `/atividades/kallstenius/` | Trabalho 03 — análise científica de Kallstenius et al. (2026) |
-| `/atividades/deproberta/` | Trabalho 04 — DepRoBERTa (ACL 2022), [artefatos confirmados](atividades/deproberta/#disponibilidade), [baseline independente](atividades/deproberta/#baseline) e [roteiro de gravação](atividades/deproberta/#roteiro) com apresentação interativa |
 | `/evolucao.html` | Diário de evolução e decisões |
 
 As antigas rotas `/atlas.html`, `/levantamento.html` e `/kallstenius.html` redirecionam às respectivas páginas da pasta `/atividades/`.
@@ -42,7 +41,7 @@ O comparador lado a lado dos dois estudos permanece disponível. A matriz técni
 - Revisão bibliográfica: narrativa, não sistemática PRISMA.
 - Estudos distintos podem compartilhar corpus e unidade amostral.
 - Rótulos de comunidades ou autorrelatos não são diagnósticos clínicos.
-- Estudo DepRoBERTa: [análise didática e baseline complementar](https://fernandomarquesaluno-svg.github.io/lia-fernando/atividades/deproberta/#baseline), com macro-F1 de **0,523** no teste para TF-IDF com regressão logística. O [protocolo reprodutível](atividades/deproberta/baseline/README.md) documenta o treinamento e a avaliação.
+- [Análise completa do experimento](https://fernandomarquesaluno-svg.github.io/lia-fernando/atividades/atlas/experimental.html#analise), com macro-F1 de **0,523** no teste para TF-IDF com regressão logística. O [protocolo reprodutível](atividades/deproberta/baseline/README.md) documenta o treinamento e a avaliação.
 - Escopo atual: levantamento e comparação de pesquisas. O baseline é uma avaliação complementar do estudo de caso.
 - Estudo analisado: Kallstenius et al. (2026), *JMIR Mental Health*, DOI [10.2196/98925](https://doi.org/10.2196/98925).
 
