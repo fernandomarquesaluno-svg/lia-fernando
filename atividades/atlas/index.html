@@ -144,7 +144,7 @@
 .experimental-category{position:relative}
 .experimental-category summary{cursor:pointer;color:var(--cyan);background:#103333;border:1px solid #437e79;border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:750}
 .experimental-category[open] summary,.experimental-category summary:hover{background:#1b4847}
-.experimental-category div{position:absolute;z-index:2;top:calc(100% + 6px);left:0;width:100%;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0006}
+.experimental-category div{position:absolute;z-index:2;top:calc(100% + 6px);left:0;width:max(100%,260px);padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0006}
 .bar-nav .experimental-category a{display:flex;width:100%;align-items:center;min-height:44px;border-radius:8px;padding:8px 12px;text-transform:none;letter-spacing:normal;font-size:.9rem}
 .experimental-category a:hover,.experimental-category a:focus-visible{background:var(--surface2);color:var(--cyan)}
 .experimental-links{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px}
@@ -173,10 +173,10 @@
   <a href="#inicio" class="logo" aria-label="Atlas: ir ao início"><span class="logo-mark" aria-hidden="true">✳</span> ATLAS<span style="color:var(--cyan)">.IA</span></a>
   <nav class="bar-nav" aria-label="Navegação principal">
    <details class="experimental-category">
-    <summary>Disponibilidade Experimental</summary>
+    <summary>Experimentos</summary>
     <div>
      <a href="experimental.html#experimento">Meu experimento</a>
-     <a href="experimental.html#artefatos">Artefatos dos estudos</a>
+     <a href="experimental.html#artefatos">Disponibilidade Experimental</a>
     </div>
    </details>
    <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
@@ -195,10 +195,10 @@
    <div class="hero-actions">
     <a class="action" href="#conexoes">Explorar relações científicas <span aria-hidden="true">↗</span></a>
     <a class="action secondary" href="#comparar">Comparar métodos <span aria-hidden="true">⇄</span></a>
-    <a class="action secondary" href="experimental.html">Disponibilidade Experimental ↗</a>
-    <a class="action secondary" href="experimental.html#experimento">Meu experimento ↗</a>
+    <a class="action secondary" href="experimental.html">Experimentos ↗</a>
+    <a class="action secondary" href="experimental.html#video">Assistir ao resumo ↗</a>
     <a class="action secondary" href="./matriz-cientifica-33.html">Matriz técnica de 33 estudos ↗</a>
-    <a class="action secondary" href="../deproberta/">▶ Apresentar estudo DepRoBERTa ↗</a>
+
    </div>
    <div class="hero-stats" aria-label="Indicadores bibliográficos">
     <div class="stat"><strong id="heroCount">33</strong><span>referências mapeadas</span></div>
@@ -344,7 +344,7 @@
    </div>
    <nav class="experimental-links" aria-label="Disponibilidade Experimental">
     <a class="action" href="experimental.html#experimento">Meu experimento →</a>
-    <a class="action secondary" href="experimental.html#artefatos">Artefatos dos estudos →</a>
+    <a class="action secondary" href="experimental.html#artefatos">Disponibilidade Experimental →</a>
    </nav>
    <aside class="panel data-panel">
     <h3>Baseline próprio do Atlas · DepSign LT-EDI 2022</h3>

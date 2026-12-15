@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Disponibilidade Experimental | Atlas de Evidências</title>
+  <title>Experimentos | Atlas de Evidências</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <meta name="description" content="Compare o baseline do Atlas no DepSign com o controle majoritário e consulte código, datasets e instruções confirmados nos estudos.">
   <link rel="stylesheet" href="experimental.css">
@@ -15,8 +15,9 @@
 <header>
   <nav class="container" aria-label="Navegação experimental">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span>Atlas de Evidências</a>
+    <a href="#video">Vídeo</a>
+    <a href="#artefatos">Disponibilidade Experimental</a>
     <a href="#experimento">Meu experimento</a>
-    <a href="#artefatos">Artefatos dos estudos</a>
   </nav>
 </header>
 <main class="container">
@@ -36,22 +37,50 @@
       <rect width="420" height="180" fill="url(#dots)"/>
       <g id="waves" stroke="url(#wave)"></g>
     </svg>
-    <h1>Disponibilidade <span>Experimental</span></h1>
+    <h1>Experimentos</h1>
     <p>Resultados do Atlas no DepSign e recursos confirmados na literatura.</p>
   </div>
 
+  <section id="video" aria-labelledby="video-title">
+    <div>
+      <span class="eyebrow">Vídeo · Atlas de Evidências</span>
+      <h2 id="video-title">Dos artigos ao meu experimento</h2>
+      <p>Veja como localizar os artefatos, treinar um classificador e interpretar os acertos por classe.</p>
+      <p><a class="back" href="#artefatos">Explorar os recursos ↓</a> · <a class="back" href="#experimento">Ver resultados ↓</a></p>
+    </div>
+    <video controls playsinline preload="metadata" width="1280" height="720" aria-labelledby="video-title" poster="experimentos.jpg">
+      <source src="experimentos.mp4" type="video/mp4">
+      <track kind="captions" src="experimentos.vtt" srclang="pt-BR" label="Português brasileiro" default>
+      <a href="experimentos.mp4">Baixar vídeo</a>
+    </video>
+  </section>
+
+  <section id="artefatos" aria-labelledby="recursos">
+    <span class="eyebrow">01 / Literatura científica</span>
+    <h2 id="recursos">Disponibilidade Experimental</h2>
+    <p>Das 33 referências do Atlas, seis têm recursos confirmados. Selecione os recursos que o estudo precisa ter. A disponibilidade dos arquivos não comprova a reprodução dos resultados.</p>
+    <div class="tools">
+      <input type="search" id="artifactSearch" aria-label="Buscar por estudo, autor ou recurso" placeholder="Buscar estudo, autor ou recurso">
+      <div id="artifactFilters" role="group" aria-label="Recursos necessários"></div>
+      <button id="artifactClear" type="button" disabled>Limpar filtros</button>
+    </div>
+    <p id="artifactCount" role="status">Carregando estudos…</p>
+    <div id="artifactRows"></div>
+    <p>Estudos que compartilham um dataset contam separadamente.</p>
+
+  </section>
   <section id="experimento" aria-labelledby="proprio">
     <div class="heading">
       <div>
-        <span class="eyebrow">01 / Meu experimento</span>
-        <h2 id="proprio">TF-IDF com regressão logística</h2>
+        <span class="eyebrow">02 / Meu experimento</span>
+        <h2 id="proprio">Meu experimento</h2>
       </div>
       <div id="split" role="group" aria-label="Partição avaliada" hidden>
         <button type="button" data-split="test" aria-pressed="true">Teste</button>
         <button type="button" data-split="dev" aria-pressed="false">Desenvolvimento</button>
       </div>
     </div>
-    <p>DepSign LT-EDI 2022 · Postagens em inglês do Reddit <span id="sizes"></span></p>
+    <p>TF-IDF e regressão logística · DepSign LT-EDI 2022 · Postagens em inglês do Reddit <span id="sizes"></span></p>
     <div id="dashboard" hidden>
       <div class="plots">
         <article>
@@ -76,11 +105,13 @@
     <p id="fallback">Consulte as métricas na <a href="../deproberta/#baseline">análise completa do experimento</a>.</p>
     <details>
       <summary>Método, interpretação e limitações</summary>
+      <p>Usei Python e scikit-learn para representar palavras e pares de palavras com TF-IDF. Treinei uma regressão logística com pesos balanceados por classe e comparei as previsões com as anotações do DepSign.</p>
       <p>O controle sempre prevê a classe moderada, a mais frequente no treino. A acurácia mede a proporção total de acertos. A macro-F1 dá o mesmo peso ao F1 de cada classe, mesmo quando há poucos exemplos. As diferenças usam os valores do JSON antes do arredondamento.</p>
       <p>O Atlas excluiu do treino três textos presentes no teste e ajustou o TF-IDF apenas no treino. Desenvolvimento e teste ainda compartilham um texto normalizado.</p>
       <p>O experimento avalia rótulos textuais. Ele não fornece diagnóstico clínico nem comprova a reprodução do DepRoBERTa.</p>
     </details>
     <div class="files">
+      <a href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022/tree/f3d923bc7b0d25137c90d9839c5266c250183747/data/preprocessed_dataset">Dados do DepSign</a>
       <a href="../deproberta/#baseline">Análise completa →</a>
       <a href="../deproberta/baseline/run.py">Código Python</a>
       <a href="../deproberta/baseline/README.md">Protocolo</a>
@@ -89,20 +120,6 @@
     </div>
   </section>
 
-  <section id="artefatos" aria-labelledby="recursos">
-    <span class="eyebrow">02 / Literatura científica</span>
-    <h2 id="recursos">Artefatos dos estudos</h2>
-    <p>Selecione os recursos que o estudo precisa ter. A disponibilidade dos arquivos não comprova a reprodução dos resultados.</p>
-    <div class="tools">
-      <input type="search" id="artifactSearch" aria-label="Buscar por estudo, autor ou recurso" placeholder="Buscar estudo, autor ou recurso">
-      <div id="artifactFilters" role="group" aria-label="Recursos necessários"></div>
-      <button id="artifactClear" type="button" disabled>Limpar filtros</button>
-    </div>
-    <p id="artifactCount" role="status">Carregando estudos…</p>
-    <div id="artifactRows"></div>
-    <p>Estudos que compartilham um dataset contam separadamente.</p>
-    <a class="back" href="./#disponibilidade">← Voltar ao Atlas de Evidências</a>
-  </section>
 </main>
 </body>
 </html>

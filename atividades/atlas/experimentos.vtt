@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.256 --> 00:00:02.987
+O que dá pra testar com os dados dos artigos?
+
+00:00:02.987 --> 00:00:04.352
+No Atlas de Evidências,
+
+00:00:04.352 --> 00:00:07.381
+reuni os recursos confirmados de seis estudos.
+
+00:00:07.381 --> 00:00:09.472
+Com os filtros, encontro código,
+
+00:00:09.472 --> 00:00:11.551
+dados e instruções de reprodução.
+
+00:00:11.551 --> 00:00:13.002
+Para o meu experimento, usei
+
+00:00:13.002 --> 00:00:14.922
+postagens em inglês do Reddit.
+
+00:00:14.922 --> 00:00:18.108
+Retirei do treino três textos que apareciam no teste.
+
+00:00:18.108 --> 00:00:20.540
+Em Python, transformei palavras em números
+
+00:00:20.540 --> 00:00:22.417
+com TF-IDF
+
+00:00:22.417 --> 00:00:24.576
+e treinei uma regressão logística.
+
+00:00:24.576 --> 00:00:28.843
+No teste, a macro-F1 chegou a 0,523,
+
+00:00:28.843 --> 00:00:31.744
+contra 0,267 do controle.
+
+00:00:31.744 --> 00:00:33.536
+O controle acertou mais no total,
+
+00:00:33.536 --> 00:00:35.518
+mas só previu a classe moderada.
+
+00:00:35.518 --> 00:00:37.310
+Na matriz, vemos que o meu modelo
+
+00:00:37.310 --> 00:00:39.571
+acertou exemplos das três classes.
+
+00:00:39.571 --> 00:00:42.650
+O código e o protocolo estão disponíveis no Atlas.

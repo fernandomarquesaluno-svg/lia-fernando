@@ -142,13 +142,19 @@ test('I04: o gráfico do baseline corresponde às métricas registradas', () => 
 test('I03: rotas do portal, âncoras e filtro da evolução', async () => {
   const pages = ['index.html','contexto.html','metodologia.html','trabalhos.html','evolucao.html','apresentacao.html',
     'atividades/atlas/index.html','atividades/deproberta/index.html','atividades/kallstenius/index.html',
-    'atividades/levantamento/index.html'];
+    'atividades/levantamento/index.html','atividades/atlas/experimental.html'];
   assert(!fs.existsSync(path.join(root, 'atividades/experimentos/index.html')));
   assert(!fs.existsSync(path.join(root, 'experimentos.html')));
   const markup = new Map(pages.map(page => [page, new JSDOM(fs.readFileSync(path.join(root, page), 'utf8')).window]));
   try {
     for (const page of pages) {
       const d = markup.get(page).document;
+      const menu = d.querySelector('#main-nav');
+      if (menu) {
+        const link = menu.querySelector('a[href$="atlas/experimental.html"]');
+        assert.equal(link?.textContent, 'Experimentos', page);
+        assert(!menu.querySelector('a[href$="deproberta/"]'));
+      }
       const ids = [...d.querySelectorAll('[id]')].map(el => el.id);
       assert.equal(new Set(ids).size, ids.length);
       const internal = [...d.querySelectorAll('a[href]')].filter(el => !/^(https?:|mailto:|tel:|javascript:)/.test(el.getAttribute('href')));
@@ -184,7 +190,7 @@ test('Disponibilidade experimental mostra apenas recursos confirmados e combina 
     const count = () => d.querySelectorAll('#artifactRows article').length;
     const category = d.querySelector('.bar-nav .experimental-category');
     const trigger = category.querySelector('summary');
-    assert.equal(trigger.textContent, 'Disponibilidade Experimental');
+    assert.equal(trigger.textContent, 'Experimentos');
     for (const container of [category, d.querySelector('#disponibilidade .experimental-links')]) {
       assert.deepEqual([...container.querySelectorAll('a')].map(a => a.getAttribute('href')),
         ['experimental.html#experimento', 'experimental.html#artefatos']);
@@ -217,6 +223,11 @@ test('Página experimental separa as métricas próprias dos artefatos filtráve
   const {dom, errors} = await open('atividades/atlas/experimental.html');
   try {
     const d = dom.window.document;
+    assert.equal(d.querySelector('h1').textContent, 'Experimentos');
+    const video = d.querySelector('#video video');
+    for (const file of [video.poster, video.querySelector('source').src, video.querySelector('track').src]) {
+      assert(fs.statSync(fileFor(file)).size > 0);
+    }
     const {results, examples, label_order} = require('../atividades/deproberta/baseline/results.json');
     const number = n => n.toLocaleString('pt-BR');
     const score = n => n.toFixed(3).replace('.', ',');
