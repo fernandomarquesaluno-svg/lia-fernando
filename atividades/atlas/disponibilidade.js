@@ -79,14 +79,24 @@
     return input;
   });
 
+  const search = document.getElementById('artifactSearch');
+  const clear = document.getElementById('artifactClear');
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+
   function render() {
-    const matches = records.filter(({resources}) =>
-      checks.every((check, i) => !check.checked || resources[i]));
+    const query = normalize(search?.value || '');
+    const matches = records.filter(({study, resources}) => {
+      if (!checks.every((check, i) => !check.checked || resources[i])) return false;
+      const terms = resources.map((r, i) => r ? labels[i] + ' ' + r[1] : '');
+      return !query || normalize([study.title, ...terms].join(' ')).includes(query);
+    });
     const totals = labels.map((label, i) =>
       label + ' · ' + matches.filter(r => r.resources[i]).length);
-    document.getElementById('artifactCount').textContent =
-      matches.length + ' de ' + records.length + ' referências com recursos confirmados' +
-      (matches.length ? ' — Estudos por recurso na seleção: ' + totals.join(' | ') : ' — Nenhuma combinação encontrada.');
+    const count = matches.length + ' de ' + records.length;
+    document.getElementById('artifactCount').textContent = matches.length
+      ? count + ' estudos com recursos confirmados — ' + totals.join(' | ')
+      : 'Nenhum estudo encontrado. Tente remover um filtro ou alterar a busca.';
+    if (clear) clear.disabled = !search.value && !checks.some(check => check.checked);
     rows.replaceChildren();
     rows.scrollTop = 0;
     for (const {study, resources} of matches) {
@@ -95,11 +105,19 @@
       resources.forEach((resource, i) => {
         if (!resource) return;
         const cell = add(article, 'div', '');
+        cell.style.setProperty('--column', i + 1);
         add(cell, 'b', labels[i]);
-        add(cell, 'a', resource[1] + ' ↗', resource[0]);
+        add(cell, 'a', resource[1] + ' →', resource[0]);
       });
     }
   }
   filters.addEventListener('change', render);
+  search?.addEventListener('input', render);
+  clear?.addEventListener('click', () => {
+    checks.forEach(check => { check.checked = false; });
+    search.value = '';
+    search.focus();
+    render();
+  });
   render();
 })();

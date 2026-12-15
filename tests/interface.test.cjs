@@ -33,7 +33,12 @@ async function open(file) {
   if (dom.window.document.readyState !== 'complete') {
     await new Promise(resolve => dom.window.addEventListener('load', resolve, {once:true}));
   }
-  for (let retries = 0; !dom.window.document.querySelector('[data-atlas-results] .result-metrics') && retries < 25; retries++) await wait(10);
+  const required = file.endsWith('experimental.html')
+    ? ['#artifactRows article', '#dashboard:not([hidden])'] : ['[data-atlas-results] .result-metrics'];
+  for (let retries = 0; retries < 25; retries++) {
+    if (required.every(selector => dom.window.document.querySelector(selector))) break;
+    await wait(10);
+  }
   return {dom, errors};
 }
 const value = (dom, selector, next, type = 'change') => {
@@ -197,15 +202,42 @@ test('Página experimental separa as métricas próprias dos artefatos filtráve
   const {dom, errors} = await open('atividades/atlas/experimental.html');
   try {
     const d = dom.window.document;
-    const {results, examples} = require('../atividades/deproberta/baseline/results.json');
-    const scores = [results.tfidf_logistic, results.majority]
-      .map(model => model.test.macro_f1.toFixed(3).replace('.', ','));
-    const sizes = [examples.train_used, examples.test].map(n => n.toLocaleString('pt-BR'));
-    assert.deepEqual([...d.querySelectorAll('#experimento dd')].map(el => el.textContent), [...scores, ...sizes]);
-    assert.equal(d.querySelectorAll('#artifactRows article').length, 6);
+    const {results, examples, label_order} = require('../atividades/deproberta/baseline/results.json');
+    const number = n => n.toLocaleString('pt-BR');
+    const score = n => n.toFixed(3).replace('.', ',');
+    const percent = n => (100 * n).toFixed(1).replace('.', ',') + '%';
+    const texts = selector => [...d.querySelectorAll(selector)].map(el => el.textContent);
+
+    function checkPartition(split) {
+      const model = results.tfidf_logistic[split];
+      const control = results.majority[split];
+      assert.equal(d.querySelector('#split [aria-pressed=true]').dataset.split, split);
+      assert.deepEqual(texts('#comparison b'), [score(model.macro_f1), score(control.macro_f1),
+        percent(model.accuracy), percent(control.accuracy)]);
+      const sizes = d.querySelector('#sizes').textContent;
+      assert(sizes.includes(number(examples.train_used)) && sizes.includes(number(examples[split])));
+      assert.deepEqual(texts('#matrix td'), model.confusion_matrix.flatMap((row, i) =>
+        [...row.map(number), score(model.f1_by_class[label_order[i]])]));
+    }
+
+    checkPartition('test');
+    click(d, '[data-split=dev]');
+    checkPartition('dev');
+    const count = () => d.querySelectorAll('#artifactRows article').length;
+    assert.equal(count(), 6);
+    value(dom, '#artifactSearch', 'SETEMBROBR', 'input');
+    assert.equal(count(), 2);
+    click(d, '#artifactFilters input');
+    assert.equal(count(), 0);
+    assert.match(d.querySelector('#artifactCount').textContent, /Nenhum estudo/);
+    click(d, '#artifactClear');
+    assert.equal(count(), 6);
+    assert.equal(d.querySelector('#artifactSearch').value, '');
     d.querySelectorAll('#artifactFilters input').forEach(input => input.click());
-    assert.equal(d.querySelectorAll('#artifactRows article').length, 1);
-    assert.equal(d.querySelectorAll('#experimento dd').length, 4);
+    assert.equal(count(), 1);
+    checkPartition('dev');
+    click(d, '[data-split=test]');
+    checkPartition('test');
     assert.deepEqual(errors, []);
   } finally { dom.window.close(); }
 });

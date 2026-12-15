@@ -5,64 +5,103 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Disponibilidade Experimental | Atlas de Evidências</title>
   <link rel="stylesheet" href="../../assets/style.css">
-  <link rel="stylesheet" href="../../assets/atlas-consolidacao.css">
-  <script defer src="disponibilidade.js?v=3"></script>
-  <style>
-    main.container{max-width:1120px;padding-block:32px 80px}
-    h1{font-size:clamp(1.95rem,6vw,4.6rem);line-height:1.08;margin:22px 0;overflow-wrap:anywhere}
-    h1 span,#artifactRows a,.back{color:#7df4db}
-    section{margin-top:48px;padding-top:28px;border-top:1px solid #294256}
-    #artifactFilters,.actions{display:flex;flex-wrap:wrap;gap:12px}
-    #artifactFilters label,#artifactRows article{background:#111e2e;border:1px solid #294256;border-radius:16px;padding:18px}
-    #artifactFilters label{cursor:pointer;padding:10px 16px}
-    #artifactFilters input{margin-right:8px;accent-color:#7df4db}
-    #artifactRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px}
-    #artifactRows h3{font-size:1.08rem;margin:0 0 16px}
-    #artifactRows h3 a{color:#eef7ff}
-    #artifactRows b{display:block;color:#adc3d3;font-size:.85rem;margin-top:12px}
-    #artifactRows a{text-decoration:underline;text-underline-offset:3px}
-    #artifactCount{margin:22px 0}
-  </style>
+  <meta name="description" content="Compare o baseline do Atlas no DepSign com o controle majoritário e consulte código, datasets e instruções confirmados nos estudos.">
+  <link rel="stylesheet" href="experimental.css">
+  <script defer src="experimental.js"></script>
+  <script defer src="disponibilidade.js?v=4"></script>
 </head>
 <body>
-<main class="container">
-  <a class="back" href="./">← Atlas de Evidências</a>
-  <h1>Disponibilidade <span>Experimental</span></h1>
-  <p>Consulte os recursos confirmados dos estudos ou veja como o Atlas avaliou um classificador de textos em inglês.</p>
-  <nav class="actions" aria-label="Seções experimentais">
-    <a class="btn" href="#experimento">Meu experimento ↓</a>
-    <a class="btn alt" href="#artefatos">Artefatos dos estudos ↓</a>
+<a href="#experimento" class="skip">Ir aos resultados</a>
+<header>
+  <nav class="container" aria-label="Navegação experimental">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span>Atlas de Evidências</a>
+    <a href="#experimento">Meu experimento</a>
+    <a href="#artefatos">Artefatos dos estudos</a>
   </nav>
+</header>
+<main class="container">
+  <div class="intro">
+    <svg aria-hidden="true" viewBox="0 0 420 180" fill="none">
+      <defs>
+        <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="7" cy="7" r="1" fill="#7df4db" opacity=".24"/>
+        </pattern>
+        <linearGradient id="wave">
+          <stop stop-color="#7df4db" stop-opacity="0"/>
+          <stop offset=".38" stop-color="#7df4db"/>
+          <stop offset=".78" stop-color="#b7adff"/>
+          <stop offset="1" stop-color="#b7adff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="420" height="180" fill="url(#dots)"/>
+      <g id="waves" stroke="url(#wave)"></g>
+    </svg>
+    <h1>Disponibilidade <span>Experimental</span></h1>
+    <p>Resultados do Atlas no DepSign e recursos confirmados na literatura.</p>
+  </div>
 
   <section id="experimento" aria-labelledby="proprio">
-    <span class="eyebrow">Meu experimento · DepSign LT-EDI 2022</span>
-    <h2 id="proprio">TF-IDF com regressão logística</h2>
-    <p>O modelo distingue três classes de sinais textuais em postagens do Reddit. O controle sempre prevê a classe mais frequente no treino. A macro-F1 dá o mesmo peso a cada classe.</p>
-    <dl class="result-metrics">
-      <div><dt>Macro-F1 no teste · modelo próprio</dt><dd>0,523</dd></div>
-      <div><dt>Macro-F1 no teste · controle</dt><dd>0,267</dd></div>
-      <div><dt>Textos de treino</dt><dd>6.003</dd></div>
-      <div><dt>Textos de teste</dt><dd>3.245</dd></div>
-    </dl>
-    <p>O Atlas excluiu do treino três textos presentes no teste e ajustou o TF-IDF apenas no treino. Desenvolvimento e teste ainda compartilham um texto normalizado.</p>
-    <p class="result-note">Este experimento próprio não comprova a reprodução do DepRoBERTa. A classificação de textos não fornece diagnóstico clínico.</p>
-    <div class="actions">
-      <a class="btn" href="../deproberta/#baseline">Análise completa</a>
-      <a class="btn alt" href="../deproberta/baseline/run.py">Código Python</a>
-      <a class="btn alt" href="../deproberta/baseline/README.md">Protocolo</a>
-      <a class="btn alt" href="../deproberta/baseline/requirements.txt">Dependências</a>
-      <a class="btn alt" href="../deproberta/baseline/results.json">Resultados em JSON</a>
+    <div class="heading">
+      <div>
+        <span class="eyebrow">01 / Meu experimento</span>
+        <h2 id="proprio">TF-IDF com regressão logística</h2>
+      </div>
+      <div id="split" role="group" aria-label="Partição avaliada" hidden>
+        <button type="button" data-split="test" aria-pressed="true">Teste</button>
+        <button type="button" data-split="dev" aria-pressed="false">Desenvolvimento</button>
+      </div>
+    </div>
+    <p>DepSign LT-EDI 2022 · Postagens em inglês do Reddit <span id="sizes"></span></p>
+    <div id="dashboard" hidden>
+      <div class="plots">
+        <article>
+          <h3>Modelo próprio e controle</h3>
+          <div class="legend"><span>TF-IDF + regressão logística</span><span>Classe majoritária</span></div>
+          <div id="comparison"></div>
+        </article>
+        <article>
+          <h3>Matriz de confusão do modelo</h3>
+          <p>Linhas indicam a classe anotada e colunas, a previsão.</p>
+          <div class="matrix-scroll">
+            <table aria-label="Previsões do modelo e F1 de cada classe">
+              <thead><tr id="columns"></tr></thead>
+              <tbody id="matrix"></tbody>
+            </table>
+          </div>
+          <p class="key">Acertos na diagonal · F1 por classe na última coluna</p>
+        </article>
+      </div>
+      <p id="finding" role="status"></p>
+    </div>
+    <p id="fallback">Consulte as métricas na <a href="../deproberta/#baseline">análise completa do experimento</a>.</p>
+    <details>
+      <summary>Método, interpretação e limitações</summary>
+      <p>O controle sempre prevê a classe moderada, a mais frequente no treino. A acurácia mede a proporção total de acertos. A macro-F1 dá o mesmo peso ao F1 de cada classe, mesmo quando há poucos exemplos. As diferenças usam os valores do JSON antes do arredondamento.</p>
+      <p>O Atlas excluiu do treino três textos presentes no teste e ajustou o TF-IDF apenas no treino. Desenvolvimento e teste ainda compartilham um texto normalizado.</p>
+      <p>O experimento avalia rótulos textuais. Ele não fornece diagnóstico clínico nem comprova a reprodução do DepRoBERTa.</p>
+    </details>
+    <div class="files">
+      <a href="../deproberta/#baseline">Análise completa →</a>
+      <a href="../deproberta/baseline/run.py">Código Python</a>
+      <a href="../deproberta/baseline/README.md">Protocolo</a>
+      <a href="../deproberta/baseline/requirements.txt">Dependências</a>
+      <a href="../deproberta/baseline/results.json">Resultados em JSON</a>
     </div>
   </section>
 
   <section id="artefatos" aria-labelledby="recursos">
-    <span class="eyebrow">Literatura científica</span>
+    <span class="eyebrow">02 / Literatura científica</span>
     <h2 id="recursos">Artefatos dos estudos</h2>
-    <p>Somente recursos confirmados. Marque uma ou mais opções para exigir todos os recursos selecionados. Os indicadores contam estudos, inclusive quando compartilham um dataset. A disponibilidade dos arquivos não comprova a reprodução dos resultados.</p>
-    <div id="artifactFilters" role="group" aria-label="Recursos necessários"></div>
+    <p>Selecione os recursos que o estudo precisa ter. A disponibilidade dos arquivos não comprova a reprodução dos resultados.</p>
+    <div class="tools">
+      <input type="search" id="artifactSearch" aria-label="Buscar por estudo, autor ou recurso" placeholder="Buscar estudo, autor ou recurso">
+      <div id="artifactFilters" role="group" aria-label="Recursos necessários"></div>
+      <button id="artifactClear" type="button" disabled>Limpar filtros</button>
+    </div>
     <p id="artifactCount" role="status">Carregando estudos…</p>
     <div id="artifactRows"></div>
-    <a class="back" href="./#disponibilidade">Consultar no Atlas ↗</a>
+    <p>Estudos que compartilham um dataset contam separadamente.</p>
+    <a class="back" href="./#disponibilidade">← Voltar ao Atlas de Evidências</a>
   </section>
 </main>
 </body>
