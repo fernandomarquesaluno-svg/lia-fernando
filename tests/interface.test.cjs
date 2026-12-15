@@ -33,7 +33,7 @@ async function open(file) {
   if (dom.window.document.readyState !== 'complete') {
     await new Promise(resolve => dom.window.addEventListener('load', resolve, {once:true}));
   }
-  for (let retries = 0; !dom.window.document.querySelector('.result-metrics') && retries < 25; retries++) await wait(10);
+  for (let retries = 0; !dom.window.document.querySelector('[data-atlas-results] .result-metrics') && retries < 25; retries++) await wait(10);
   return {dom, errors};
 }
 const value = (dom, selector, next, type = 'change') => {
@@ -56,7 +56,7 @@ test('I01: a página inicial apresenta objetivo, links diretos e contagens dinâ
         context.window.document.querySelector('#pergunta-orientadora').textContent
       );
     } finally { context.window.close(); }
-    assert.deepEqual([...d.querySelectorAll('.result-metrics dd')].map(el => el.textContent), ['33', '25/33', '8', '16']);
+    assert.deepEqual([...d.querySelectorAll('[data-atlas-results] .result-metrics dd')].map(el => el.textContent), ['33', '25/33', '8', '16']);
     for (const href of ['atividades/atlas/#conexoes','atividades/atlas/#comparar','atividades/deproberta/#video','evolucao.html']) {
       assert(d.querySelector('a[href="' + href + '"]'));
     }
@@ -170,4 +170,24 @@ test('I03: rotas do portal, âncoras e filtro da evolução', async () => {
     assert.equal(d.querySelectorAll('.event:not([hidden])').length, before);
     assert.deepEqual(errors, []);
   } finally { dom.window.close(); }
+});
+
+test('Disponibilidade experimental combina filtros e distingue acesso de reprodução', async () => {
+  const {dom, errors} = await open('atividades/atlas/index.html');
+  const d = dom.window.document;
+  const count = () => d.querySelectorAll('#artifactRows article').length;
+  const filter = (n, state) => value(dom, '#artifactFilters .field:nth-child(' + n + ') select', state);
+  assert.equal(count(), 33);
+  filter(2, 'blocked');
+  assert.equal(count(), 10);
+  filter(2, 'available');
+  assert.equal(count(), 5);
+  filter(1, 'available');
+  assert.equal(count(), 1);
+  assert.match(d.querySelector('#artifactRows').textContent, /DepRoBERTa/);
+  filter(3, 'unknown');
+  assert.equal(count(), 0);
+  assert.match(d.querySelector('#artifactCount').textContent, /Nenhuma/);
+  assert.deepEqual(errors, []);
+  dom.window.close();
 });

@@ -134,6 +134,15 @@
 
 #openTour,#tourLayer{display:none!important}
 .connect-side .c-studies{max-height:360px;overflow-y:auto;scrollbar-width:thin}
+#disponibilidade a{color:var(--cyan);text-decoration:underline}
+#artifactFilters,#artifactRows article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px 0}
+#artifactRows{max-height:32rem;overflow:auto;margin-top:16px}
+#artifactRows article{border-top:1px solid var(--line);font-size:.89rem;color:var(--muted)}
+#artifactRows h3,#artifactRows details{grid-column:1/-1;margin:0;font-size:1rem}
+#artifactRows summary{cursor:pointer;font-size:.85rem}
+#artifactRows b{display:block;color:var(--ink)}
+#artifactRows .blocked{color:var(--amber)}
+@media(max-width:680px){#artifactFilters,#artifactRows article{grid-template-columns:1fr;gap:10px}}
 </style>
 <link rel="stylesheet" href="../../assets/discovery.css">
 <link rel="stylesheet" href="../../assets/atlas-consolidacao.css">
@@ -145,7 +154,7 @@
  <div class="wrap bar-inner">
   <a href="#inicio" class="logo" aria-label="Atlas: ir ao início"><span class="logo-mark" aria-hidden="true">✳</span> ATLAS<span style="color:var(--cyan)">.IA</span></a>
   <nav class="bar-nav" aria-label="Navegação principal">
-   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
+   <a href="#conexoes">Conexões</a><a href="#datasets">Datasets</a><a href="#disponibilidade">Artefatos</a><a href="#mapa">Mapa</a><a href="#estudos">Estudos</a><a href="#resultados">Resultados</a>
    <a href="#comparar">Comparador</a>
    <a class="bar-cta" href="../../trabalhos.html">Voltar aos trabalhos ↗</a>
   </nav>
@@ -297,6 +306,23 @@
    </div>
    <div class="dataset-highlights reveal" id="highlights"></div>
    <div class="dataset-evidence reveal" id="accessEvidence"></div>
+  </div>
+ </section>
+
+ <section class="section" id="disponibilidade" aria-labelledby="experimentalTitle">
+  <div class="wrap">
+   <div class="section-head">
+    <div><span class="kicker">ARTEFATOS DOS ESTUDOS</span><h2 class="section-title" id="experimentalTitle">Disponibilidade<br><span style="color:var(--cyan)">Experimental</span></h2></div>
+    <p class="section-copy">A disponibilidade documentada de um recurso não comprova a reprodução dos resultados. Consideramos o acesso público. Dados restritos ou sob solicitação estão indisponíveis para acesso direto. Acesso parcial, ausência de evidência ou recurso não aplicável ficam como não verificado.</p>
+   </div>
+   <aside class="panel data-panel">
+    <h3>Baseline próprio do Atlas · DepSign LT-EDI 2022</h3>
+    <p>Executamos TF-IDF com regressão logística. Esse experimento independente não reproduz os transformers do DepRoBERTa e não entra nos indicadores abaixo.</p>
+    <a href="../deproberta/#baseline">Ver experimento</a> · <a href="../deproberta/baseline/run.py">Código</a> · <a href="../deproberta/baseline/README.md">Protocolo</a> · <a href="../deproberta/baseline/results.json">Resultados</a>
+   </aside>
+   <div id="artifactFilters"></div>
+   <p id="artifactCount" class="count" role="status"></p>
+   <div id="artifactRows"></div>
   </div>
  </section>
 
@@ -870,6 +896,7 @@ init();
 
 <script src="ranking.js"></script>
 <script src="ranking-ui.js"></script>
+<script src="disponibilidade.js"></script>
 <script src="resultados.js" data-source="estudos.json"></script>
 <script src="../../assets/discovery.js" data-kind="atlas" data-source="estudos.json" data-atlas="./" data-home="../../index.html" data-counterpart="https://fernandomarquesaluno-svg.github.io/depression_poject/tabelas/comparativo/"></script>
 </body></html>
