@@ -13,7 +13,7 @@
     // Os painéis acima do destino ganham altura após a leitura dos dois JSONs.
     document.addEventListener('DOMContentLoaded', async () => {
       const hash = location.hash;
-      if (!['#experimento', '#analise', '#roteiro-artigo', '#comparacao', '#inferencia'].includes(hash)) return;
+      if (!['#experimento', '#analise', '#roteiro-artigo', '#comparacao', '#inferencia', '#ia-generativa'].includes(hash)) return;
       await Promise.all([atlasArtifactsReady, atlasExperimentReady]);
       if (location.hash === hash) document.querySelector(hash).scrollIntoView({behavior: 'instant'});
     });
@@ -168,8 +168,8 @@
     <p>O controle sempre prevê a classe moderada. Por isso, cada célula da matriz do baseline identifica também a previsão do controle. Usamos 20.000 reamostragens pareadas para o intervalo percentil por bootstrap e a semente 20261216 para a sequência de análises.</p>
     <p><strong>A acurácia favorece o controle.</strong> Só o baseline acertou 593 textos e só o controle acertou 814. A diferença foi de −6,81 pontos percentuais (McNemar exato bilateral, p ≈ 4,18 × 10⁻⁹). Esse teste avalia acertos e erros, sem equilibrar o peso das classes.</p>
     <p>O teste contém 3.233 textos únicos após normalização. Repetições ou postagens do mesmo autor podem tornar o intervalo otimista. Ele reflete variação entre postagens para estes modelos fixos, sem medir variação de treinamento.</p>
-    <h3>Uso de IA generativa</h3>
-    <p>O código publicado em 06/12/2026 foi escrito e executado com Codex. Os registros disponíveis não identificam modelo, versão ou esforço de raciocínio. O protocolo documenta a participação humana e a reexecução com conferência integral do JSON.</p>
+    <h3 id="ia-generativa">Uso de IA generativa</h3>
+    <p>O código publicado em 06/12/2026 foi escrito e executado com Codex. Segundo Fernando Marques, o modelo usado para gerar o código foi o <strong>GPT Astra 6.3</strong>, com <strong>esforço de raciocínio alto</strong>. A versão do aplicativo Codex não foi registrada. O protocolo documenta a participação humana e a reexecução com conferência integral do JSON.</p>
     <p>O protocolo registra os comandos e a revisão dos dados. O JSON reúne versões, hashes SHA-256, métricas e matrizes de confusão.</p>
     <div class="files">
       <a href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022/tree/f3d923bc7b0d25137c90d9839c5266c250183747/data/preprocessed_dataset">Dados do DepSign</a>

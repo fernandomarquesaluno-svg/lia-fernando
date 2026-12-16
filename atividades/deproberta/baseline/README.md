@@ -38,7 +38,9 @@ Implementação e avaliação de um baseline clássico baseado em TF-IDF e regre
 
 ### IA generativa e autoria
 
-O registro de 06/12/2026 ([commit d7b2a9e](https://github.com/fernandomarquesaluno-svg/lia-fernando/commit/d7b2a9eccabeddfc32ba635f57c6bf94d56cd452)) situa a publicação do código. A descrição do experimento atribui ao Codex a escrita e a execução do script Python. Identificador do modelo, versão do cliente e do modelo, esforço de raciocínio e horário exato da geração não foram recuperados. As versões de bibliotecas no JSON descrevem a execução científica. A participação humana documentada inclui a apresentação e interpretação por Fernando Marques. Não há registro de revisão manual linha a linha. Na revisão assistida de 16/12, reexecutamos o script com os três CSVs fixados, conferimos os hashes e comparamos o JSON completo, inclusive matrizes e escores por classe.
+O registro de 06/12/2026 ([commit d7b2a9e](https://github.com/fernandomarquesaluno-svg/lia-fernando/commit/d7b2a9eccabeddfc32ba635f57c6bf94d56cd452)) situa a publicação do código. A descrição do experimento atribui ao Codex a escrita e a execução do script Python. Em 16/12/2026, Fernando Marques informou que usou o modelo **GPT Astra 6.3** com **esforço de raciocínio alto** para gerar o código do baseline no Codex. A identificação vem do relato do autor. Os registros técnicos disponíveis não permitem verificar a configuração de forma independente nem recuperar a versão do cliente Codex, o identificador interno do modelo ou o horário exato da geração.
+
+As versões de bibliotecas no JSON descrevem a execução científica. A participação humana documentada inclui a apresentação e interpretação por Fernando Marques. Não há registro de revisão manual linha a linha. Na revisão assistida de 16/12, reexecutamos o script com os três CSVs fixados, conferimos os hashes e comparamos o JSON completo, inclusive matrizes e escores por classe.
 
 ### Verificação e inferência
 
