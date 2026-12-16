@@ -1,0 +1,23 @@
+{
+  "source_sha256": "8c8ba93a979b82e64f56fcb7b2c144b7c0d6a0fd64cbad8d7530f9b4e4ef996a",
+  "split": "test",
+  "n": 3245,
+  "seed": 20261216,
+  "generator": "PCG64",
+  "alpha": 0.05,
+  "delta_macro_f1": 0.25545999867681063,
+  "bootstrap_draws": 20000,
+  "percentile_ci95": [
+    0.23337317031881077,
+    0.2769892822622947
+  ],
+  "paired_swaps": 20000,
+  "extreme": 0,
+  "p_two_sided": 4.999750012499375e-05,
+  "mcnemar_exact": {
+    "baseline_only": 593,
+    "control_only": 814,
+    "delta_accuracy": -0.06810477657935285,
+    "p_two_sided": 4.182511192853955e-09
+  }
+}
