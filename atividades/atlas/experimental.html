@@ -6,14 +6,14 @@
   <title>Experimentos | Atlas de Evidências</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <meta name="description" content="Compare o baseline do Atlas no DepSign com o controle majoritário e consulte código, datasets e instruções confirmados nos estudos.">
-  <link rel="stylesheet" href="experimental.css">
+  <link rel="stylesheet" href="experimental.css?v=19">
   <script defer src="experimental.js?v=7"></script>
   <script defer src="disponibilidade.js?v=7"></script>
   <script>
     // Os painéis acima do destino ganham altura após a leitura dos dois JSONs.
     document.addEventListener('DOMContentLoaded', async () => {
       const hash = location.hash;
-      if (!['#experimento', '#analise', '#roteiro-artigo'].includes(hash)) return;
+      if (!['#experimento', '#analise', '#roteiro-artigo', '#comparacao', '#inferencia'].includes(hash)) return;
       await Promise.all([atlasArtifactsReady, atlasExperimentReady]);
       if (location.hash === hash) document.querySelector(hash).scrollIntoView({behavior: 'instant'});
     });
@@ -55,13 +55,15 @@
     <div>
       <span class="eyebrow">Vídeo · Atlas de Evidências</span>
       <h2 id="video-title">Dos artigos ao meu experimento</h2>
-      <p>Veja como localizar os artefatos, treinar um classificador e interpretar os acertos por classe.</p>
+      <p>Implementei e avaliei um baseline de TF-IDF com regressão logística no DepSign, conjunto usado no estudo do DepRoBERTa. A reprodução dos modelos do artigo é uma etapa futura.</p>
+      <p>1 min 43 s · Abertura narrada e legendada. A partir de 0:43, leia a comparação e os testes na tela.</p>
+      <p><a class="back" href="roteiro19.md">Transcrição e roteiro</a> · <a class="back" href="atividade19.mp4" download>Baixar vídeo</a></p>
       <p><a class="back" href="#artefatos">Explorar os recursos ↓</a> · <a class="back" href="#experimento">Ver resultados ↓</a></p>
     </div>
-    <video controls playsinline preload="metadata" width="1280" height="720" aria-labelledby="video-title" poster="experimentos.jpg">
-      <source src="experimentos.mp4" type="video/mp4">
+    <video controls playsinline preload="metadata" width="1280" height="720" aria-labelledby="video-title" poster="atividade19.jpg">
+      <source src="atividade19.mp4" type="video/mp4">
       <track kind="captions" src="experimentos.vtt" srclang="pt-BR" label="Português brasileiro" default>
-      <a href="experimentos.mp4">Baixar vídeo</a>
+      <a href="atividade19.mp4">Baixar vídeo</a>
     </video>
   </section>
 
@@ -113,7 +115,7 @@
       <p id="finding" role="status"></p>
     </div>
     <p id="fallback">Consulte as métricas na <a href="#analise">análise completa do experimento</a>.</p>
-    <a class="back" href="#analise">Ver análise completa ↓</a>
+    <a class="back" href="#analise">Ver análise completa ↓</a> · <a class="back" href="#comparacao">Comparar com o artigo</a> · <a class="back" href="#inferencia">Ver significância</a>
   </section>
 
   <section id="analise" aria-labelledby="analise-title">
@@ -146,7 +148,28 @@
     <p>Ajustei o vocabulário e os pesos do TF-IDF apenas no treino, com palavras e pares de palavras presentes em pelo menos dois documentos e frequência sublinear. Usei regressão logística com pesos de classe balanceados, C = 1, solver lbfgs e até 1.000 iterações. Fixei os parâmetros antes da avaliação.</p>
     <h3>Limites e reprodutibilidade</h3>
     <p>Desenvolvimento e teste compartilham um texto normalizado. Os resultados descrevem anotações de postagens em inglês do Reddit e não permitem diagnóstico clínico ou conclusões sobre textos em português.</p>
-    <p>O <a href="https://aclanthology.org/2022.ltedi-1.40/">artigo do DepRoBERTa</a> relata macro-F1 de 0,583 para o ensemble no teste. A preparação dos dados e a seleção dos modelos diferem. A execução do Atlas não reproduziu os transformers nem permite atribuir a diferença apenas à arquitetura.</p>
+    <h3 id="comparacao">Quanto separa o baseline do ensemble?</h3>
+    <table class="study-scores">
+      <caption>Macro-F1 no teste do DepSign · escala de 0 a 1</caption>
+      <thead><tr><th scope="col">Método e origem</th><th scope="col">Macro-F1</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Controle majoritário · Atlas</th><td>0,267<span aria-hidden="true" style="--score:26.7%"></span></td></tr>
+        <tr><th scope="row">TF-IDF + regressão logística · Atlas</th><td>0,523<span aria-hidden="true" style="--score:52.3%"></span></td></tr>
+        <tr><th scope="row">Ensemble · artigo original</th><td>0,583<span aria-hidden="true" style="--score:58.3%"></span></td></tr>
+      </tbody>
+    </table>
+    <p>O ensemble ficou <strong>0,060 acima do baseline (6 pontos percentuais)</strong> pelos valores exibidos. A comparação é descritiva. Sem previsões individuais comparáveis do ensemble, não calculamos significância para essa diferença.</p>
+    <p><strong>O que coincide?</strong> A <a href="https://aclanthology.org/2022.ltedi-1.40.pdf">Tabela 1 do artigo</a> descreve a remoção de duplicatas e a transferência de parte do desenvolvimento para o treino. Partimos desses CSVs, com as mesmas 1.000 linhas de desenvolvimento, 3.245 de teste e macro-F1 das três classes. O resultado publicado vem da Tabela 4.</p>
+    <p><strong>O que varia?</strong> O Atlas excluiu mais três textos do treino (6.003 de 6.006) e fixou os hiperparâmetros. Os autores realizaram cinco ajustes por modelo com validação. O TF-IDF representa palavras e pares de palavras. O ensemble combina as saídas contextuais de RoBERTa-large e DepRoBERTa, que recebeu pré-treinamento adicional no Reddit.</p>
+    <p><strong>Hipóteses.</strong> Arquitetura, representação contextual, pré-treinamento, ajuste fino, combinação de modelos e diferenças de protocolo podem contribuir para a distância observada. Seria preciso variar um fator por vez para medir sua contribuição.</p>
+    <h3 id="inferencia">Baseline e controle nos mesmos 3.245 textos</h3>
+    <p id="paired-summary"><strong>Macro-F1 do baseline menos controle +0,25546</strong> · IC de 95% de +0,23337 a +0,27699 · p ≈ 0,000050. A diferença usa os escores antes do arredondamento.</p>
+    <p>Se as previsões fossem intercambiáveis dentro de cada par (H₀), quão frequente seria uma diferença tão extrema em qualquer direção (H₁ bilateral)? Nenhuma das 20.000 permutações atingiu essa magnitude. Com a correção de Monte Carlo, p = 1/20.001. A 5%, rejeitamos H₀. O ganho observado favorece o baseline em macro-F1.</p>
+    <p>O controle sempre prevê a classe moderada. Por isso, cada célula da matriz do baseline identifica também a previsão do controle. Usamos 20.000 reamostragens pareadas para o intervalo percentil por bootstrap e a semente 20261216 para a sequência de análises.</p>
+    <p><strong>A acurácia favorece o controle.</strong> Só o baseline acertou 593 textos e só o controle acertou 814. A diferença foi de −6,81 pontos percentuais (McNemar exato bilateral, p ≈ 4,18 × 10⁻⁹). Esse teste avalia acertos e erros, sem equilibrar o peso das classes.</p>
+    <p>O teste contém 3.233 textos únicos após normalização. Repetições ou postagens do mesmo autor podem tornar o intervalo otimista. Ele reflete variação entre postagens para estes modelos fixos, sem medir variação de treinamento.</p>
+    <h3>Uso de IA generativa</h3>
+    <p>O código publicado em 06/12/2026 foi escrito e executado com Codex. Os registros disponíveis não identificam modelo, versão ou esforço de raciocínio. O protocolo documenta a participação humana e a reexecução com conferência integral do JSON.</p>
     <p>O protocolo registra os comandos e a revisão dos dados. O JSON reúne versões, hashes SHA-256, métricas e matrizes de confusão.</p>
     <div class="files">
       <a href="https://github.com/rafalposwiata/depression-detection-lt-edi-2022/tree/f3d923bc7b0d25137c90d9839c5266c250183747/data/preprocessed_dataset">Dados do DepSign</a>
@@ -154,6 +177,9 @@
       <a href="../deproberta/baseline/README.md">Protocolo</a>
       <a href="../deproberta/baseline/requirements.txt">Dependências</a>
       <a href="../deproberta/baseline/results.json">Resultados em JSON</a>
+      <a href="../deproberta/baseline/paired.py">Análise pareada</a>
+      <a href="../deproberta/baseline/paired.json">Estatísticas em JSON</a>
+      <a href="../deproberta/baseline/future.md">Plano de reprodução futura</a>
     </div>
   </section>
 

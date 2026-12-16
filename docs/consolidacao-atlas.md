@@ -26,7 +26,7 @@ A implementação desta branch coloca o Atlas no primeiro acesso e traz o mapa, 
 | Entrada em endereço curto | A raiz passa a abrir com o Atlas, a síntese e os atalhos | [Entrada](../index.html) | Implementada na branch |
 | Pergunta e resultados próprios | Pergunta orientadora no primeiro bloco e resultados descritivos do acervo | [Entrada](../index.html) e [resultados](../atividades/atlas/index.html#resultados) | Implementada na branch |
 | Dar protagonismo ao mapa e ao comparador | Antecipação das ferramentas, configuração avançada recolhida e manutenção das fichas sob demanda | I02 e [Atlas](../atividades/atlas/index.html) | Implementada na branch |
-| Vídeo narrado e legendado | Experimentos | [Vídeo atual](../atividades/atlas/experimental.html#video) | 43 segundos |
+| Vídeo narrado e legendado | Experimentos | [Vídeo atual](../atividades/atlas/experimental.html#video) | 1 min 43 s · abertura narrada e complemento visual |
 
 O material originalmente descrito no feedback passa a ser apresentado como artefato de análise da literatura. O plano experimental segue registrado como atividade complementar planejada.
 

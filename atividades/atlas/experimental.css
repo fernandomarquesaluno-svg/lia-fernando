@@ -99,3 +99,12 @@ button:disabled { color: var(--muted); cursor: default; }
 @media(max-width: 520px) {
   #analise th, #analise td, #analise tbody th { padding: 6px 2px; overflow-wrap: anywhere; font-size: .78rem; }
 }
+
+#analise .study-scores { max-width: 84ch; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.study-scores caption { color: #c5d6e4; text-align: left; padding-block: 10px; }
+.study-scores td span { display: block; margin-top: 6px; background: #30455e; border-radius: 6px; }
+.study-scores td span::before { content: ""; display: block; height: 10px; width: var(--score); background: var(--cyan); border-radius: inherit; }
+.study-scores tr:first-child span::before { background: #c5d6e4; }
+.study-scores tr:last-child span::before { background: #b7adff; }
+#paired-summary { border-left: 3px solid var(--cyan); padding: 12px 16px; background: var(--surface); }
+#analise h3[id] { scroll-margin-top: 20px; }

@@ -275,3 +275,24 @@ test('O endereço antigo encaminha o baseline à análise e não contém vídeo'
   assert(!fs.existsSync(path.join(legacy, 'DepRoBERTa.mp4')));
   assert(fs.existsSync(path.join(legacy, 'baseline/run.py')));
 });
+
+test('Atividade 19 mantém os valores de teste e a inferência em sincronia', () => {
+  const {results} = require('../atividades/deproberta/baseline/results.json');
+  const stats = require('../atividades/deproberta/baseline/paired.json');
+  const dom = new JSDOM(fs.readFileSync(path.join(root, 'atividades/atlas/experimental.html'), 'utf8'));
+  try {
+    const d = dom.window.document;
+    const scores = [results.majority.test.macro_f1, results.tfidf_logistic.test.macro_f1, .583];
+    const cells = [...d.querySelectorAll('.study-scores tbody td')];
+    assert.equal(cells.length, scores.length);
+    scores.forEach((score, i) => {
+      assert.equal(cells[i].textContent, score.toFixed(3).replace('.', ','));
+      assert.equal(cells[i].querySelector('span').style.getPropertyValue('--score'), (100 * score).toFixed(1) + '%');
+    });
+    const summary = d.querySelector('#paired-summary').textContent;
+    for (const n of [stats.delta_macro_f1, ...stats.percentile_ci95]) {
+      assert(summary.includes(n.toFixed(5).replace('.', ',')));
+    }
+    assert(summary.includes(stats.p_two_sided.toFixed(6).replace('.', ',')));
+  } finally { dom.window.close(); }
+});
