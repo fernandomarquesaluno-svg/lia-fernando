@@ -14,7 +14,7 @@ Portal web multipágina, responsivo e interativo, inspirado no Atlas de Evidênc
 | `/trabalhos.html` | Índice das entregas |
 | `/atividades/levantamento/` | Trabalho 01 — revisão narrativa |
 | `/atividades/atlas/` | Trabalho 02 — Atlas científico interativo |
-| [Experimentos](atividades/atlas/experimental.html) | [Vídeo de 1 min 43 s](atividades/atlas/experimental.html#video) com abertura narrada em português brasileiro (HeyGen, voz Murilo), legendas WebVTT e complemento visual. [Comparação com o artigo](atividades/atlas/experimental.html#comparacao), [inferência pareada](atividades/atlas/experimental.html#inferencia) e [protocolo de reexecução](atividades/deproberta/baseline/README.md). Busca de artefatos confirmados e [experimento próprio](atividades/atlas/experimental.html#experimento) no DepSign com métricas e matriz de confusão de teste e desenvolvimento a partir de `atividades/deproberta/baseline/results.json` |
+| [Experimentos](atividades/atlas/experimental.html) | [Vídeo de 43 s](atividades/atlas/experimental.html#video) com narração em português brasileiro (HeyGen, voz Murilo), legendas WebVTT e comparação na tela. [Comparação com o artigo](atividades/atlas/experimental.html#comparacao), [inferência pareada](atividades/atlas/experimental.html#inferencia) e [protocolo de reexecução](atividades/deproberta/baseline/README.md). Busca de artefatos confirmados e [experimento próprio](atividades/atlas/experimental.html#experimento) no DepSign com métricas e matriz de confusão de teste e desenvolvimento a partir de `atividades/deproberta/baseline/results.json` |
 | `/atividades/kallstenius/` | Trabalho 03 — análise científica de Kallstenius et al. (2026) |
 | `/evolucao.html` | Diário de evolução e decisões |
 
@@ -69,4 +69,4 @@ Veja o [relatório de consolidação e validação](docs/consolidacao-atlas.md).
 
 ## Atividade 19 · LIAA
 
-Site estático, sem compilação. Sirva a raiz com `python -m http.server 8000` e abra [Experimentos](atividades/atlas/experimental.html). O baseline lexical e o controle foram executados. A [reprodução do DepRoBERTa](atividades/deproberta/baseline/future.md) permanece proposta. Consulte o [roteiro](atividades/atlas/roteiro19.md). Para remontar o vídeo a partir da abertura preservada, execute `python video19.py` em atividades/atlas com Pillow 13.0.0 e FFmpeg com libx264, ajustando o diretório das fontes Inter Regular e Bold no script.
+Site estático, sem compilação. Sirva a raiz com `python -m http.server 8000` e abra [Experimentos](atividades/atlas/experimental.html). O baseline lexical e o controle foram executados. A [reprodução do DepRoBERTa](atividades/deproberta/baseline/future.md) permanece proposta. Consulte o [roteiro](atividades/atlas/roteiro19.md). Para gerar a versão curta a partir de experimentos.mp4, execute `python video19.py /caminho/Inter_700Bold.ttf` em atividades/atlas com FFmpeg, drawtext e libx264. O áudio original é copiado sem alteração.
